@@ -6,173 +6,303 @@
     <title>NKR Finances — Make money move</title>
     <meta
       name="description"
-      content="Explore loan repayments, SIP contributions and fixed deposits in Indian rupees with NKR Finances."
+      content="Loans, SIPs, fixed deposits and insurance in India. Follow one rupee through a 3D town and work out the numbers in your browser."
     />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="display.woff2"
-      crossorigin
-    />
+    <meta name="theme-color" content="#f4eee1" />
+    <link rel="preload" as="font" type="font/woff2" href="display.woff2" crossorigin />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%232547ed' d='M1 8h10l13 13v-9h9v21H24L10 18v15H1z'/%3E%3Cpath fill='%23fa542d' d='M25 1h8v9h-8z'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body id="top">
-    <div id="progress" aria-hidden="true"></div>
-    <header class="mast">
-      <a class="brand" href="#top">
-        <img src="NKR-Finances.png" width="2172" height="724" alt="NKR Finances" />
-      </a>
-      <nav id="nav">
-        <div id="browse">
-          <a href="#services">Services</a
-          ><button
-            id="expand"
-            aria-label="Service menu"
-            aria-expanded="false"
-            aria-controls="mega"
-          >
-            ⌄
-          </button>
-          <div id="mega" hidden>
-            <div id="mini"></div>
-            <div>
-              <b>Borrow</b><button data-svc="0">Personal loans</button
-              ><button data-svc="1">Home loans</button
-              ><button data-svc="2">Business loans</button>
-            </div>
-            <div>
-              <b>Grow</b><button data-svc="3">Monthly SIP</button
-              ><button data-svc="4">Fixed deposits</button>
-            </div>
-            <div>
-              <b>Protect</b><button data-svc="5">Insurance</button
-              ><a href="#contact">Consultation</a>
-            </div>
-          </div>
-        </div>
-        <a href="#goals">Goals</a><a href="#calculators">Calculators</a
-        ><a href="#about">About us</a><a href="#faq">FAQs</a
-        ><a href="#contact">Contact</a>
+    <a class="skip" href="#services">Skip to services</a>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <header id="mast">
+      <a class="brand" href="#top" aria-label="NKR Finances, back to top"><span></span></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#services">Services</a><a href="#goals">Goals</a
+        ><a href="#calculators">Calculators</a><a href="#about">About us</a
+        ><a href="#faq">FAQs</a><a href="#contact">Contact</a>
       </nav>
-      <a class="pill" href="#goals"
-        >Start planning
-        <svg class="arrow" viewBox="0 0 24 24">
-          <path d="M4 20 20 4 M5 4h15v15" /></svg
-      ></a>
-      <button
-        aria-label="Menu"
-        aria-controls="nav"
-        aria-expanded="false"
-        id="toggle"
-      >
+      <a class="button light" id="plan" href="#goals">Start planning</a>
+      <button id="toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false">
         <span></span><span></span>
       </button>
     </header>
     <main>
-      <section class="cover" aria-label="Introduction">
-        <h1>
-          <span class="first">Make money</span>
-          <span class="last">move<span>.</span></span>
-        </h1>
-        <div class="sculpture">
-          <div class="fallback" aria-hidden="true">₹</div>
-          <canvas
-            id="coins"
-            tabindex="0"
-            aria-label="Rupee coins. Drag to rotate or use the arrow keys."
-          ></canvas>
-        </div>
-        <div class="spin" aria-hidden="true">
-          <svg viewBox="0 0 100 52">
-            <path d="M97 40Q54 57 12 9M11 25 10 7 30 9" /></svg
-          >Drag to spin
-        </div>
-        <div class="intro">
-          <a class="down" href="#services" aria-label="Explore services"
-            ><svg class="arrow" viewBox="0 0 24 24">
-              <path d="M12 1v21M2 12l10 10 10-10" /></svg
-          ></a>
-          <p>
-            From your first SIP to your next home loan, explore what your money
-            can do.
-          </p>
+      <section id="hero" data-stop="hero">
+        <div class="hold">
+          <h1><span>Make <span>money</span></span> <span>move.</span></h1>
+          <div class="intro stop-copy">
+            <p>
+              Loans, investments, deposits and insurance in India. Follow the
+              rupee and see what yours can do.
+            </p>
+            <div class="row">
+              <a class="button light" href="#goals">Start planning</a>
+              <button class="button quiet" id="flip">Flip the coin</button>
+              <output id="side"></output>
+            </div>
+          </div>
         </div>
       </section>
-      <!--services-->
-      <!--goals-->
-      <!--calculator-->
-      <section id="about">
-        <div>
-          <h2>Behind NKR</h2>
-          <a class="textlink" href="#contact">Prepare an enquiry ↗</a>
+
+      <div id="services" role="region" aria-labelledby="service-title">
+        <div class="index">
+          <h2 id="service-title">Our services</h2>
+          <ul>
+            <li><a href="#personal">Personal loans</a></li>
+            <li><a href="#home">Home loans</a></li>
+            <li><a href="#business">Business loans</a></li>
+            <li><a href="#invest">Investments</a></li>
+            <li><a href="#deposit">Fixed deposits</a></li>
+            <li><a href="#cover">Insurance</a></li>
+          </ul>
         </div>
-        <div>
-          <p>
+        <section class="stop" id="personal" data-stop="personal">
+          <div class="hold"><div class="stop-copy">
+            <h3>Personal loans</h3>
+            <p>
+              Planning a big expense? Start with ₹5 lakh over three years and
+              adjust the term to compare monthly payments and total interest.
+            </p>
+            <p class="sum"><strong>₹16,134</strong> a month for ₹5 lakh over 3 years, at an example rate of 10%</p>
+            <button class="button light" data-plan="0,500000,3">Calculate EMI</button>
+          </div></div>
+        </section>
+        <section class="stop right" id="home" data-stop="home">
+          <div class="hold"><div class="stop-copy">
+            <h3>Home loans</h3>
+            <p>
+              Subtract your down payment from the property price. Use the
+              balance to estimate your monthly home loan payment.
+            </p>
+            <p class="sum"><strong>₹38,601</strong> a month for ₹40 lakh over 20 years, at an example rate of 10%</p>
+            <button class="button light" data-plan="0,4000000,20">Calculate home EMI</button>
+          </div></div>
+        </section>
+        <section class="stop" id="business" data-stop="business">
+          <div class="hold"><div class="stop-copy">
+            <h3>Business loans</h3>
+            <p>
+              Model the cost of new equipment or extra stock. Compare the
+              instalment with the cash your business has left in a quiet month.
+            </p>
+            <p class="sum"><strong>₹31,871</strong> a month for ₹15 lakh over 5 years, at an example rate of 10%</p>
+            <button class="button light" data-plan="0,1500000,5">Estimate repayments</button>
+          </div></div>
+        </section>
+        <section class="stop right" id="invest" data-stop="invest">
+          <div class="hold"><div class="stop-copy">
+            <h3>Investments</h3>
+            <p>
+              See how a systematic investment plan (SIP) could grow. The bars
+              show years 2 to 10: the lower part is what you pay in, the top is the estimated gain.
+            </p>
+            <p class="sum"><strong>₹23,23,391</strong> after 10 years of ₹10,000 a month, at an example return of 12%</p>
+            <button class="button light" data-plan="1,10000,10">Explore SIP growth</button>
+          </div></div>
+        </section>
+        <section class="stop" id="deposit" data-stop="deposit">
+          <div class="hold"><div class="stop-copy">
+            <h3>Fixed deposits</h3>
+            <p>
+              See how much a one-time deposit could be worth at maturity. Try
+              different rates and durations with quarterly compounding.
+            </p>
+            <p class="sum"><strong>₹2,46,288</strong> at maturity from ₹2 lakh over 3 years, at an example rate of 7%</p>
+            <button class="button light" data-plan="2,200000,3">Estimate maturity value</button>
+          </div></div>
+        </section>
+        <section class="stop right" id="cover" data-stop="cover">
+          <div class="hold"><div class="stop-copy">
+            <h3>Insurance</h3>
+            <p>Check each item as you review your policy.</p>
+            <div class="checks">
+              <label><input type="checkbox" /> People covered and cover amount</label>
+              <label><input type="checkbox" /> Exclusions and waiting periods</label>
+              <label><input type="checkbox" /> Premiums and renewal terms</label>
+              <label><input type="checkbox" /> Claim process and documents</label>
+            </div>
+            <button class="button light" id="ask-policy">Prepare an insurance enquiry</button>
+          </div></div>
+        </section>
+      </div>
+
+      <section id="goals" data-stop="goals">
+        <div class="goal-copy">
+          <h2 class="stop-copy">What’s your next move?</h2>
+          <div class="panel">
+            <div class="choices" role="group" aria-label="Your goal">
+              <button>Buy a home</button><button>Start a business</button
+              ><button>Build wealth</button><button>Protect my family</button>
+            </div>
+            <form id="planner">
+              <div id="questions"></div>
+              <output id="goal-summary"></output
+              ><button class="button" type="submit">Calculate EMI ↗</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="calculators" data-stop="sums" aria-labelledby="calc-heading">
+        <h2 id="calc-heading" class="stop-copy">Run the numbers</h2>
+        <p class="legend stop-copy">
+          40 coins stand for the full amount.
+          <span class="key" id="is-white">The loan</span>
+          <span class="key alt" id="is-red">Interest</span>
+        </p>
+        <div class="calc-controls panel">
+          <div class="tabs" role="group" aria-label="Calculator type">
+            <button>Loan EMI</button><button>SIP</button
+            ><button>Fixed deposit</button>
+          </div>
+          <div id="inputs"></div>
+          <div class="tools">
+            <button id="compare" aria-expanded="false">Compare loans</button
+            ><button id="reset">Reset</button>
+          </div>
+        </div>
+        <div class="calc-view panel" id="breakdown">
+          <div class="result" aria-live="polite" aria-atomic="true"></div>
+          <div class="tools">
+            <button id="schedule">Monthly schedule</button
+            ><button id="download">Download CSV ↓</button>
+          </div>
+        </div>
+        <div id="versus" class="panel" hidden></div>
+        <p class="calc-note">
+          Illustrative estimates only. Rates are editable examples. Fees and
+          taxes are excluded. Investment returns can vary.
+        </p>
+        <a href="#breakdown" id="floating" hidden><span></span> View breakdown ↓</a>
+      </section>
+      <dialog id="payments">
+        <form method="dialog">
+          <h2>Repayment schedule</h2>
+          <button aria-label="Close schedule">×</button>
+        </form>
+        <p>Monthly amounts in rupees, rounded individually.</p>
+        <div class="tablewrap" tabindex="0"></div>
+      </dialog>
+
+      <div class="sheet">
+        <section id="about">
+          <h2>Behind NKR</h2>
+          <p class="lead">
             NKR Finances provides loans directly and helps arrange financing
             with other lenders. We also offer insurance plans, financial
             consultations and tools for planning in Indian rupees.
           </p>
           <ul>
             <li>Ask who will provide your loan and what fees apply.</li>
-            <li>
-              Check the insurer, coverage and exclusions before choosing a
-              policy.
-            </li>
+            <li>Check the insurer, coverage and exclusions before choosing a policy.</li>
             <li>Use the calculators without sharing your bank details.</li>
           </ul>
-        </div>
-      </section>
-      <section id="stories" class="panel">
-        <div>
-          <h2>Money<br />stories<span>.</span></h2>
-          <p>Illustrative scenarios, not customer testimonials.</p>
-        </div>
-        <div>
-          <article aria-live="polite"></article>
-          <div class="paging">
-            <button aria-label="Previous story">←</button><span></span
-            ><button aria-label="Next story">→</button>
+          <a class="button" href="#contact">Prepare an enquiry</a>
+        </section>
+        <section id="stories">
+          <figure>
+            <img src="stills/business.webp" width="1200" height="900" loading="lazy" alt="Model of a corner shop with a striped awning" />
+            <img src="stills/home.webp" width="1200" height="900" loading="lazy" alt="Model of a house with a garage and two trees" hidden />
+            <img src="stills/invest.webp" width="1200" height="900" loading="lazy" alt="Bars rising over ten years of monthly investing" hidden />
+          </figure>
+          <div>
+            <h2>Money stories</h2>
+            <p>Illustrative scenarios, not customer testimonials.</p>
+            <article aria-live="polite"></article>
+            <div class="paging">
+              <button aria-label="Previous story">←</button><span></span
+              ><button aria-label="Next story">→</button>
+            </div>
           </div>
+        </section>
+        <section id="faq">
+          <h2>Good to know</h2>
+          <div>
+            <details open>
+              <summary>Can I apply for a loan here?</summary>
+              <p>
+                You can estimate repayments and prepare a local enquiry. This
+                website does not submit applications or make approval decisions.
+              </p>
+            </details>
+            <details>
+              <summary>How do the calculators work?</summary>
+              <p>
+                EMI uses a monthly reducing balance. SIP assumes contributions
+                at the beginning of each month with monthly growth. Fixed
+                deposits compound quarterly. Figures are rounded to the nearest
+                rupee.
+              </p>
+            </details>
+            <details>
+              <summary>Are the rates live?</summary>
+              <p>
+                The rates are editable examples. Enter a rate from your provider
+                to model a specific offer. Estimates exclude fees and taxes.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need to sign in?</summary>
+              <p>
+                No account or bank details are required. Your calculator
+                settings reset when you reload the page.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
+
+      <section id="contact" data-stop="talk">
+        <div class="stop-copy">
+          <h2>Let’s talk</h2>
+          <p>
+            Prepare an enquiry for NKR Finances. Your draft stays on this
+            device. Nothing is sent to NKR.
+          </p>
         </div>
+        <form id="enquiry" class="panel" method="dialog">
+          <label>Your name<input name="name" required maxlength="80" autocomplete="name" pattern=".*\S.*" /></label>
+          <label>Email or phone number<input name="reply" required maxlength="120" autocomplete="off" placeholder="For a reply" inputmode="text" /></label>
+          <label>Topic<select name="topic">
+              <option>Personal loan</option>
+              <option>Home loan</option>
+              <option>Business loan</option>
+              <option>Insurance</option>
+              <option>Investments</option>
+              <option>Fixed deposit</option>
+              <option>Financial consultation</option>
+            </select></label>
+          <label>Your question<textarea name="question" rows="3" required maxlength="1000" placeholder="What would you like to discuss?"></textarea></label>
+          <small>Leave out PAN, Aadhaar, bank details and passwords.</small>
+          <div class="row">
+            <button class="button">Review draft</button
+            ><button class="text" type="reset">Clear</button>
+          </div>
+        </form>
+        <dialog id="review">
+          <form method="dialog">
+            <button aria-label="Close">×</button>
+            <h3>Enquiry draft</h3>
+            <pre></pre>
+            <p>Nothing has been sent. Download a copy to share yourself.</p>
+            <div class="row">
+              <button type="button" class="button" id="save">Download .txt ↓</button
+              ><button class="text">Edit</button>
+            </div>
+          </form>
+        </dialog>
       </section>
-      <section id="faq">
-        <h2>Good to know</h2>
-        <div>
-          <details open>
-            <summary>Can I apply for a loan here?</summary>
-            <p>
-              You can estimate repayments and prepare a local enquiry. This
-              website does not submit applications or make approval decisions.
-            </p>
-          </details>
-          <details>
-            <summary>How do the calculators work?</summary>
-            <p>
-              EMI uses a monthly reducing balance. SIP assumes contributions at
-              the beginning of each month with monthly growth. Fixed deposits
-              compound quarterly. Figures are rounded to the nearest rupee.
-            </p>
-          </details>
-          <details>
-            <summary>Are the rates live?</summary>
-            <p>
-              The rates are editable examples. Enter a rate from your provider
-              to model a specific offer. Estimates exclude fees and taxes.
-            </p>
-          </details>
-          <details>
-            <summary>Do I need to sign in?</summary>
-            <p>
-              No account or bank details are required. Your calculator settings
-              reset when you reload the page.
-            </p>
-          </details>
-        </div>
-      </section>
-      <!--contact-->
     </main>
-    <footer>
+    <footer data-stop="mark">
+      <div class="stop-copy">
+        <h2>Your move.</h2>
+        <a class="button light" href="#top">Roll it again</a>
+      </div>
       <div class="links">
         <a href="#services">Services</a><a href="#goals">Goal planner</a
         ><a href="#calculators">Calculators</a><a href="#stories">Stories</a
@@ -180,17 +310,12 @@
         ><button data-legal="privacy">Privacy</button
         ><button data-legal="terms">Terms of use</button>
       </div>
-      <a href="#top"
-        >NKR Finances
-        <svg class="arrow" viewBox="0 0 24 24">
-          <path d="M12 23V2M2 12 12 2 22 12" /></svg
-      ></a>
     </footer>
     <dialog id="legal">
       <form method="dialog"><button aria-label="Close">×</button></form>
       <h2></h2>
       <p></p>
     </dialog>
-    <script src="app.js"></script>
+    <script src="app.js" defer></script>
   </body>
 </html>

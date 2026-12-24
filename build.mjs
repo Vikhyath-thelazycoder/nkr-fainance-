@@ -1,14 +1,8 @@
 import { build } from "esbuild";
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
-const read = (name) =>
-  existsSync("src/" + name) ? readFileSync("src/" + name, "utf8") : "";
-const modules = ["scene", "calculator", "services", "main", "experience"];
+import { copyFileSync, cpSync } from "node:fs";
 await build({
   stdin: {
-    contents: modules
-      .filter((n) => read(n + ".js"))
-      .map((n) => 'import "./src/' + n + '.js"')
-      .join(";"),
+    contents: ["world", "calculator", "experience", "main"].map((n) => `import "./src/${n}.js"`).join(";"),
     resolveDir: process.cwd(),
   },
   bundle: true,
@@ -16,13 +10,6 @@ await build({
   outfile: "public/app.js",
   legalComments: "eof",
 });
-writeFileSync(
-  "public/style.css",
-  ["main", "calculator", "services", "experience"]
-    .map((n) => read(n + ".css"))
-    .join("\n"),
-);
-writeFileSync(
-  "public/index.html",
-  read("page.html").replace(/<!--(\w+)-->/g, (_, name) => read(name + ".html")),
-);
+copyFileSync("src/page.html", "public/index.html");
+copyFileSync("src/style.css", "public/style.css");
+cpSync("src/stills", "public/stills", { recursive: true });
