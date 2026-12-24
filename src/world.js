@@ -1,5 +1,7 @@
 import * as T from "three";
-import { coin as makeCoin, districts, letter, tone } from "./models.js";
+import { bank, coin as makeCoin, districts, letter, pools } from "./models.js";
+import { makePost } from "./post.js";
+import { GAP, floorMaterial, lit, shared, skylight, untone } from "./surface.js";
 
 const clamp = T.MathUtils.clamp,
   mix = T.MathUtils.lerp,
@@ -9,7 +11,6 @@ const canvas = document.querySelector("#world");
 const hero = document.querySelector("#hero");
 const stops = [...document.querySelectorAll("[data-stop]")];
 const FOV = 24,
-  GAP = 24,
   R = 0.95;
 
 // Camera per stop: azimuth, elevation, distance, height of the subject, and
@@ -77,28 +78,60 @@ function fade() {
 }
 
 function start() {
-  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+  const renderer = new T.WebGLRenderer({ canvas, alpha: false, premultipliedAlpha: false, antialias: false, powerPreference: "high-performance" });
   renderer.clippingPlanes = [new T.Plane(new T.Vector3(0, 1, 0), 0)];
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  // Alpha is the bloom mask, so the empty floor clears to none.
+  renderer.setClearColor(lit("ground"), 0);
   const scene = new T.Scene();
+  scene.environment = skylight(renderer);
+  scene.environmentIntensity = 0.42;
   const camera = new T.PerspectiveCamera(FOV, 1, 1, 220);
-  scene.add(new T.HemisphereLight(0xffffff, tone("lift"), 1.75));
-  const sun = new T.DirectionalLight(0xffffff, 2.5);
+  scene.add(new T.HemisphereLight(0xffffff, 0x9fb0ff, 1.1));
+  const sun = new T.DirectionalLight(0xfff4e4, 6.4);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.radius = 3;
+  sun.shadow.radius = 5;
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.03;
-  scene.add(sun, sun.target);
+  // One warm lamp, carried to whichever stop is on screen.
+  const lamp = new T.PointLight(0xffb052, 0, 9, 1.6);
+  scene.add(sun, sun.target, lamp);
+  const post = makePost(renderer, sun);
 
-  // The ground is the page colour itself; only shadows are drawn on it.
+  // Planar reflection: the same scene from below the floor, into a small picture.
+  const mirror = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
+  const below = new T.PerspectiveCamera();
+  below.matrixAutoUpdate = true;
+  const mirrorAt = { texture: { value: mirror.texture }, matrix: { value: new T.Matrix4() } };
+  const half = new T.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
+  function reflect() {
+    below.position.set(camera.position.x, -camera.position.y, camera.position.z);
+    below.up.set(0, -1, 0);
+    below.lookAt(look.x, -look.y, look.z);
+    below.updateMatrixWorld();
+    below.projectionMatrix.copy(camera.projectionMatrix);
+    below.projectionMatrix.elements[8] *= -1;
+    below.projectionMatrixInverse.copy(below.projectionMatrix).invert();
+    mirrorAt.matrix.value.copy(half).multiply(below.projectionMatrix).multiply(below.matrixWorldInverse);
+    for (const o of flat) o.visible = false;
+    renderer.setRenderTarget(mirror);
+    renderer.clear();
+    renderer.render(scene, below);
+    for (const o of flat) o.visible = true;
+  }
+
+  const rainAt = stops.findIndex((el) => el.dataset.stop === "cover") * GAP;
   const ground = new T.Mesh(
     new T.PlaneGeometry(2000, 2000).rotateX(-Math.PI / 2),
-    new T.ShadowMaterial({ color: tone("shade"), opacity: 0.62 }),
+    floorMaterial(lit("ground"), mirrorAt, rainAt),
   );
   ground.receiveShadow = true;
   scene.add(ground);
+  const flat = [ground]; // what the mirror leaves out
 
   // One district per stop after the hero, strung along the road.
   const towns = stops.map((el, i) => {
@@ -107,6 +140,15 @@ function start() {
     town.root.position.x = i * GAP;
     town.build(0);
     scene.add(town.root);
+    const pool = pools[el.dataset.stop];
+    if (pool) {
+      town.pool = pool;
+      shared.uPools.value[i].set(...pool);
+      town.bank = bank(shared.uPools.value[i], i);
+      town.bank.position.x = i * GAP;
+      scene.add(town.bank);
+    }
+    if (town.lamp) town.root.localToWorld(town.lampAt = new T.Vector3(...town.lamp));
     return town;
   });
   const last = stops.length - 1;
@@ -150,9 +192,12 @@ function start() {
     const geo = new T.BufferGeometry();
     geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
     geo.setIndex(index);
-    const strip = new T.Mesh(geo, new T.MeshBasicMaterial({ color: tone("road"), side: T.DoubleSide }));
-    strip.renderOrder = -1;
-    ground.position.y = 0.012;
+    geo.computeVertexNormals();
+    const strip = new T.Mesh(geo, floorMaterial(lit("road"), mirrorAt, rainAt));
+    strip.material.side = T.DoubleSide;
+    strip.receiveShadow = true;
+    strip.position.y = 0.006;
+    flat.push(strip);
     scene.add(strip);
   }
 
@@ -205,6 +250,69 @@ function start() {
   coin.rotation.order = "YXZ";
   scene.add(coin);
 
+  // Gold dust: motes drifting in the air, and sparks thrown off the rolling coin.
+  const dust = (count, fill) => {
+    const geo = new T.BufferGeometry();
+    geo.setAttribute("position", new T.BufferAttribute(new Float32Array(count * 3), 3));
+    geo.setAttribute("life", new T.BufferAttribute(new Float32Array(count), 1));
+    for (let i = 0; i < count; i++) fill?.(geo.attributes, i);
+    const points = new T.Points(geo, new T.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: { uTime: shared.uTime, uAround: { value: new T.Vector3() }, uSize: { value: 1 }, uDrift: { value: fill ? 1 : 0 }, uColor: { value: untone(new T.Color("#ffbe2e")) } },
+      vertexShader: `attribute float life; uniform float uTime, uSize, uDrift; uniform vec3 uAround; varying float vLife;
+        void main() {
+          vec3 p = position; vLife = life;
+          if (uDrift > 0.5) {
+            vec3 box = vec3(26.0, 7.0, 15.0);
+            p = p * box + vec3(sin(uTime * 0.2 + life * 40.0) * 0.6 + uTime * 0.12, uTime * (0.08 + life * 0.12), sin(uTime * 0.27 + life * 90.0) * 0.5);
+            p = mod(p - uAround, box) - box * 0.5 + uAround; p.y = mod(p.y, 7.0);
+            vLife = (0.35 + 0.65 * abs(sin(uTime * (0.5 + life) + life * 50.0))) * smoothstep(0.0, 0.8, p.y) * smoothstep(7.0, 5.0, p.y);
+          }
+          vec4 m = viewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * m;
+          gl_PointSize = vLife > 0.01 ? uSize * (0.035 + 0.05 * fract(life * 7.0 + position.x)) / -m.z : 0.0;
+        }`,
+      fragmentShader: `uniform vec3 uColor; varying float vLife;
+        void main() { float d = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(uColor, smoothstep(1.0, 0.3, d) * min(vLife, 1.0)); }`,
+    }));
+    points.frustumCulled = false;
+    flat.push(points);
+    scene.add(points);
+    return points;
+  };
+  let seed = 11;
+  const chance = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const motes = dust(150, ({ position, life }, i) => {
+    position.setXYZ(i, chance(), chance(), chance());
+    life.setX(i, chance());
+  });
+  const sparks = dust(90),
+    flying = Array.from({ length: 90 }, () => ({ left: 0, at: new T.Vector3(), go: new T.Vector3() })),
+    coinWas = new T.Vector3();
+  let nextSpark = 0;
+  function throwSparks(dt) {
+    const moved = Math.min(coin.position.distanceTo(coinWas), 1);
+    if (dt && s > 0.02)
+      for (let n = Math.min(4, Math.floor(moved * 14 + chance())); n > 0; n--) {
+        const spark = flying[nextSpark++ % flying.length];
+        spark.left = 1;
+        spark.at.copy(coin.position).add(new T.Vector3((chance() - 0.5) * 0.8, -coin.scale.x * 0.9, (chance() - 0.5) * 0.5));
+        spark.go.set((chance() - 0.5) * 2, 1.2 + chance() * 2.6, (chance() - 0.5) * 2);
+      }
+    coinWas.copy(coin.position);
+    const { position, life } = sparks.geometry.attributes;
+    flying.forEach((spark, i) => {
+      spark.left = Math.max(0, spark.left - dt * 1.1);
+      spark.go.y -= dt * 5;
+      spark.at.addScaledVector(spark.go, dt);
+      if (spark.at.y < 0.05) spark.go.y = Math.abs(spark.go.y) * 0.4;
+      position.setXYZ(i, spark.at.x, Math.max(0.05, spark.at.y), spark.at.z);
+      life.setX(i, spark.left);
+    });
+    position.needsUpdate = life.needsUpdate = true;
+  }
+
   // Camera targets
   const shot = (i, narrow) => {
     if (!i) {
@@ -244,6 +352,10 @@ function start() {
     if (!w || !h) return;
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
+    const [pw, ph] = [Math.floor(w * ratio), Math.floor(h * ratio)];
+    post.resize(pw, ph);
+    mirror.setSize(pw >> 1, ph >> 1);
+    motes.material.uniforms.uSize.value = sparks.material.uniforms.uSize.value = (ph / 2) / Math.tan(T.MathUtils.degToRad(FOV / 2));
     camera.aspect = w / h;
     wide = !matchMedia("(max-width: 900px) and (max-aspect-ratio: 1/1)").matches;
     setType();
@@ -356,18 +468,42 @@ function start() {
       const p = clamp(1.42 - Math.abs(s - n) * 1.75, 0, 1);
       town.build(p);
       if (p > 0) town.tick(time, p, ease);
+      if (town.bank) {
+        // The water spreads as the town goes up, and its stones move with the shore.
+        const wet = smooth(p, 0, 0.6),
+          [x, z, across, deep] = town.pool;
+        shared.uPools.value[n].set(x, z, across * wet, deep * wet);
+        town.bank.visible = wet > 0.01;
+        town.bank.scale.setScalar(Math.max(wet, 0.001));
+        town.bank.position.set(n * GAP + x * (1 - wet), 0, z * (1 - wet));
+      }
+      if (n === near) {
+        if (town.lampAt) lamp.position.copy(town.lampAt);
+        lamp.intensity = town.lampAt ? town.lamp[3] * p : 0;
+      }
     });
+    if (!near) lamp.intensity = 0;
+    shared.uTime.value = time;
+    motes.material.uniforms.uAround.value.copy(look);
+    throwSparks(still ? 0 : dt);
+    renderer.shadowMap.needsUpdate = true;
+    reflect();
+    renderer.setRenderTarget(post.view);
+    renderer.clear();
     renderer.render(scene, camera);
+    post.finish(camera);
     if (canvas.dataset.ready !== "true") {
       canvas.dataset.ready = "true";
       document.documentElement.classList.add("world-on");
     }
     // Trade sharpness for smoothness on slower graphics.
     slow = raw > 0.026 && raw < 0.2 ? slow + 1 : Math.max(0, slow - 0.5);
-    if (slow > 40 && ratio > 1) {
-      ratio = Math.max(1, ratio - 0.35);
+    if (slow > 40) {
       slow = 0;
-      resize();
+      if (ratio > 1) {
+        ratio = Math.max(1, ratio - 0.35);
+        resize();
+      } else post.rich = false;
     }
     if (!still) wake();
   }

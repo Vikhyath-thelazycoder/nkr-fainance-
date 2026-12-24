@@ -10,7 +10,7 @@ Run npm test with the preview running and Google Chrome installed. NKR_URL overr
 
 ## The 3D scene
 
-Scrolling rolls the rupee coin along a road between ten models. The camera angles are in src/world.js and the models are in src/models.js. The palette is the list of colours at the top of src/style.css, which the models read too.
+Scrolling rolls the rupee coin along a road between ten models. The camera angles are in src/world.js and the models are in src/models.js. Materials, water and the reflective floor are in src/surface.js. Ambient occlusion, fog, bloom, ACES tone mapping and the colour grade are in src/post.js. Slow devices lose sharpness first, then fog and occlusion. The palette is the list of colours at the top of src/style.css, which the models read too.
 
 The pictures in src/stills/ are renders of the models. They appear in Money stories and replace the 3D scene where WebGL is missing. Render them again if you change a model or a colour.
 

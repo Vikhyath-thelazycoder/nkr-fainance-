@@ -178,3 +178,19 @@ test("Without WebGL the page still reads and calculates", async ({ page }) => {
   await page.locator("#home").scrollIntoViewIfNeeded();
   await page.screenshot({ path: "test-results/no-world.jpg", type: "jpeg", quality: 60 });
 });
+
+test("The 3D floor is the same cream as the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(url);
+  await page.waitForSelector("#world[data-ready=true]");
+  const shot = await page.screenshot({ clip: { x: 1400, y: 300, width: 30, height: 30 } });
+  const off = await page.evaluate(async (data) => {
+    const image = await createImageBitmap(await (await fetch("data:image/png;base64," + data)).blob());
+    const g = new OffscreenCanvas(30, 30).getContext("2d");
+    g.drawImage(image, 0, 0);
+    const d = g.getImageData(0, 0, 30, 30).data, sum = [0, 0, 0];
+    d.forEach((v, i) => i % 4 < 3 && (sum[i % 4] += v / 900));
+    return Math.max(...[0xf4, 0xee, 0xe1].map((v, i) => Math.abs(v - sum[i])));
+  }, shot.toString("base64"));
+  expect(off).toBeLessThan(5);
+});

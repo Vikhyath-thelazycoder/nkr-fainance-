@@ -2,20 +2,30 @@ import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import glyphs from "./glyphs.json";
+import { shore, surface, tone, untone } from "./surface.js";
 
 const TAU = Math.PI * 2;
-const paint = (color, roughness = 0.62, more) =>
-  new T.MeshStandardMaterial({ color, roughness, ...more });
-const css = getComputedStyle(document.documentElement);
-export const tone = (name) => new T.Color(css.getPropertyValue("--" + name).trim());
+const paint = (color, roughness = 0.5, more) => surface({ color, roughness, ...more });
+const warm = untone(new T.Color("#ffc861"));
+const lamp = (strength, glow = 1) =>
+  surface({ color: 0x000000, emissive: warm, emissiveIntensity: strength, roughness: 0.4, rim: 0, glow });
 export const M = {
-  white: paint(0xf7f8ff),
-  type: paint(tone("type")),
-  sky: paint(tone("sky")),
-  lift: paint(tone("lift")),
-  deep: paint(tone("deep")),
-  accent: paint(tone("accent")),
-  ink: paint(tone("ink")),
+  white: paint(new T.Color(0.78, 0.78, 0.8), 0.42, { through: 0.12 }),
+  type: paint(tone("type"), 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.25 }),
+  sky: paint(tone("sky"), 0.4, { through: 0.15 }),
+  lift: paint(tone("lift").multiply(new T.Color(0.35, 1.15, 0.95)), 0.6, { bump: 0.2, rim: 0.2 }),
+  deep: paint(tone("deep"), 0.45),
+  accent: paint(tone("accent").multiply(new T.Color(1.45, 1.4, 0.45)), 0.34, { clearcoat: 0.7, clearcoatRoughness: 0.18 }),
+  ink: paint(tone("ink"), 0.55, { rim: 0.25 }),
+  // Thin things that the sun shines through.
+  leaf: paint(tone("sky"), 0.5, { through: 0.9, side: T.DoubleSide, sway: 0.05 }),
+  leafDark: paint(tone("lift"), 0.5, { through: 0.9, side: T.DoubleSide, sway: 0.05 }),
+  clothRed: paint(tone("accent").multiply(new T.Color(1.2, 1.2, 0.5)), 0.75, { through: 0.8, bump: 0.3, grain: 3, side: T.DoubleSide }),
+  clothWhite: paint(new T.Color(0.78, 0.78, 0.8), 0.75, { through: 0.6, bump: 0.3, grain: 3, side: T.DoubleSide }),
+  // Things that make their own light.
+  ember: surface({ color: tone("accent"), emissive: tone("accent"), emissiveIntensity: 1.1, roughness: 0.35, glow: 0.35 }),
+  lamp: lamp(1.6),
+  pane: lamp(0.8, 0.3),
 };
 
 // Reflections for the metal coin only: bright panels with dark gaps.
@@ -100,9 +110,9 @@ rupee.closePath();
 // Radius 1, facing +z. One side carries the rupee, the other the NKR mark.
 export function coin() {
   const envMap = studio();
-  const metal = paint(tone("coin"), 0.2, { metalness: 1, envMap });
-  const enamel = paint(tone("brand"), 0.3, { metalness: 0.35, envMap });
-  const accent = paint(tone("accent"), 0.35, { metalness: 0.2, envMap });
+  const metal = paint(tone("coin"), 0.2, { metalness: 1, envMap, envMapIntensity: 3, bump: 0.05, grain: 2, rough: 0.6 });
+  const enamel = paint(tone("brand"), 0.3, { metalness: 0.35, envMap, envMapIntensity: 0.7, clearcoat: 1, clearcoatRoughness: 0.08, bump: 0.05 });
+  const accent = paint(tone("accent"), 0.35, { metalness: 0.2, envMap, envMapIntensity: 1.4 });
   const group = new T.Group();
   const add = (geo, mat, parent = group) => {
     const m = new T.Mesh(geo, mat);
@@ -169,6 +179,14 @@ class District {
         put(mat, new T.SphereGeometry(r, 24, 16), px, py, pz),
       ring: (mat, r, t, px, py, pz, rx, ry, rz, arc = TAU) =>
         put(mat, new T.TorusGeometry(r, t, 12, 40, arc), px, py, pz, rx, ry, rz),
+      // The same small shape many times, drawn in one go.
+      many: (mat, geo, matrices) => {
+        const mesh = new T.InstancedMesh(geo, mat, matrices.length);
+        matrices.forEach((m, i) => mesh.setMatrixAt(i, m));
+        mesh.castShadow = mesh.receiveShadow = true;
+        group.add(mesh);
+        return mesh;
+      },
       poly: (mat, points, depth, px, py, pz, rx, ry, rz) =>
         put(mat, extrude(polygon(points), depth), px, py, pz, rx, ry, rz),
     });
@@ -195,12 +213,99 @@ class District {
   tick() {}
 }
 
+const random = (seed) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const place = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) =>
+  new T.Matrix4().compose(
+    new T.Vector3(x, y, z),
+    new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)),
+    new T.Vector3(sx, sy, sz),
+  );
+// A round stone pushed out of shape by a few waves.
+const lump = (detail, amount) => {
+  const geo = new T.IcosahedronGeometry(1, detail),
+    p = geo.attributes.position,
+    v = new T.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    v.multiplyScalar(1 + amount * (Math.sin(v.x * 4 + 1) * Math.sin(v.y * 5) + Math.sin(v.z * 6 + 2) * 0.5));
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+};
+const leafShape = new T.CircleGeometry(0.15, 6).scale(0.62, 1, 1).translate(0, 0.12, 0);
+
+// Trees grow: each branch splits, and every tip carries a ball of leaves.
 const tree = (d, delay, x, z, s = 1) =>
-  d.part(delay, x, z, ({ cyl, ball }) => {
-    cyl(M.deep, 0.09 * s, 0.12 * s, 0.9 * s, 0, 0.45 * s, 0);
-    ball(M.sky, 0.62 * s, 0, 1.35 * s, 0);
-    ball(M.lift, 0.42 * s, 0.36 * s, 1.05 * s, 0.2 * s);
+  d.part(delay, x, z, ({ put, many }) => {
+    const roll = random(Math.round((x * 13 + z * 7 + 90) * 31)),
+      tips = [],
+      Y = new T.Vector3(0, 1, 0);
+    const grow = (from, way, long, thick, left) => {
+      const to = from.clone().addScaledVector(way, long);
+      const branch = new T.CylinderGeometry(thick * 0.66, thick, long * 1.06, 9).toNonIndexed();
+      branch.applyMatrix4(new T.Matrix4().compose(from.clone().lerp(to, 0.5), new T.Quaternion().setFromUnitVectors(Y, way), new T.Vector3(1, 1, 1)));
+      put(M.deep, branch);
+      if (!left) return tips.push(to);
+      const turn = roll() * TAU;
+      for (let k = 0; k < 3; k++) {
+        const a = turn + (k * TAU) / 3 + roll() * 0.5;
+        grow(to, way.clone().multiplyScalar(1.15).add(new T.Vector3(Math.cos(a), 0.25 * roll(), Math.sin(a)).multiplyScalar(0.8)).normalize(), long * 0.62, thick * 0.62, left - 1);
+      }
+    };
+    grow(new T.Vector3(), new T.Vector3(0.04, 1, 0).normalize(), 0.85 * s, 0.11 * s, 2);
+    const up = new T.Vector3(0, 0, 1),
+      way = new T.Vector3(),
+      sets = [[], []];
+    tips.forEach((tip, n) => {
+      for (let i = 0; i < 46; i++) {
+        const y = 1 - (2 * (i + 0.5)) / 46,
+          r = Math.sqrt(1 - y * y);
+        way.set(Math.cos(i * 2.4 + n) * r, y, Math.sin(i * 2.4 + n) * r);
+        sets[n % 3 ? 0 : 1].push(new T.Matrix4().compose(
+          tip.clone().addScaledVector(way, (0.2 + 0.14 * roll()) * s),
+          new T.Quaternion().setFromUnitVectors(up, way.clone().add(new T.Vector3(roll() - 0.5, roll() - 0.2, roll() - 0.5)).normalize()),
+          new T.Vector3().setScalar(s * (0.75 + roll() * 0.6)),
+        ));
+      }
+    });
+    many(M.leaf, leafShape, sets[0]);
+    many(M.leafDark, leafShape, sets[1]);
   });
+
+// Pebbles and reeds round the water at stop i.
+const pebble = lump(2, 0.12);
+const reed = new T.ConeGeometry(0.028, 1, 5, 5).translate(0, 0.5, 0);
+export function bank(pool, i) {
+  const roll = random(i * 991 + 5),
+    group = new T.Group(),
+    stones = [],
+    reeds = [];
+  for (let n = 0; n < 84; n++) {
+    const a = roll() * TAU,
+      r = shore(a, i) * (0.985 + roll() * 0.07),
+      s = 0.05 + roll() ** 3 * 0.24;
+    stones.push(place(pool.x + Math.cos(a) * r * pool.z, s * 0.3, pool.y + Math.sin(a) * r * pool.w, 0, roll() * TAU, 0, s * 1.25, s * 0.75, s));
+  }
+  for (const a of [4.1, 5.5])
+    for (let n = 0; n < 16; n++) {
+      const b = a + (roll() - 0.5) * 0.34,
+        r = shore(b, i) * (0.9 + roll() * 0.08);
+      reeds.push(place(pool.x + Math.cos(b) * r * pool.z, 0, pool.y + Math.sin(b) * r * pool.w, (roll() - 0.5) * 0.3, roll() * TAU, (roll() - 0.5) * 0.3, 1, 0.7 + roll() * 0.8, 1));
+    }
+  const colors = [new T.Color(0.93, 0.9, 0.84), tone("quiet"), tone("sky")];
+  for (const [mat, geo, list] of [[bankStone, pebble, stones], [M.leafDark, reed, reeds]]) {
+    const mesh = new T.InstancedMesh(geo, mat, list.length);
+    list.forEach((m, n) => {
+      mesh.setMatrixAt(n, m);
+      if (geo === pebble) mesh.setColorAt(n, colors[n % 7 === 0 ? 2 : n % 2]);
+    });
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+  return group;
+}
+const bankStone = paint(0xffffff, 0.6, { bump: 0.5, grain: 2.2 });
 
 function personal() {
   const d = new District();
@@ -219,7 +324,7 @@ function personal() {
     cyl(M.white, 0.06, 0.06, 0.85, 0.84, 2.36, 0, 0, 0, 0.24);
     cyl(M.ink, 0.07, 0.07, 1.5, 0.74, 2.7, 0, Math.PI / 2);
     box(M.accent, 0.42, 0.42, 0.62, 0.86, 2.62, 0, 0, 0, 0.1, 0.16);
-    ball(M.white, 0.2, 1.05, 2.62, 0);
+    ball(M.lamp, 0.2, 1.05, 2.62, 0);
     box(M.ink, 1.65, 0.24, 0.62, -1.3, 1.86, 0, 0, 0, 0.03, 0.12);
     ring(M.white, 0.3, 0.05, -2.2, 1.75, 0, Math.PI / 2);
     for (const z of [-0.8, 0.8]) {
@@ -247,18 +352,26 @@ function personal() {
 function home() {
   const d = new District();
   d.part(0, 0, 0, ({ box }) => box(M.lift, 7, 0.16, 5, 0, 0.08, 0));
-  d.part(0.2, -0.5, -0.2, ({ box, poly, cyl, ball }) => {
+  d.part(0.2, -0.5, -0.2, ({ box, poly, cyl, ball, many }) => {
     poly(M.white, [[-1.5, 0], [1.5, 0], [1.5, 2.2], [0, 3.55], [-1.5, 2.2]], 3, 0, 0.1, -1.5);
     for (const s of [-1, 1])
       box(M.accent, 2.4, 0.17, 3.7, s * 0.93, 2.98, 0, 0, 0, -s * 0.733);
+    const tiles = [];
+    for (const s of [-1, 1]) {
+      const slope = place(s * 0.93, 2.98, 0, 0, 0, -s * 0.733);
+      for (let i = 0; i < 7; i++)
+        for (let k = 0; k < 11; k++)
+          tiles.push(slope.clone().multiply(place(s * (-0.98 + i * 0.335), 0.115, -1.67 + k * 0.334 , 0, 0, s * 0.1)));
+    }
+    many(M.accent, new RoundedBoxGeometry(0.37, 0.06, 0.31, 2, 0.028), tiles);
     box(M.accent, 0.5, 1.1, 0.5, 0.85, 3.4, -0.7);
     box(M.deep, 0.78, 1.45, 0.12, -0.55, 0.85, 1.52);
     ball(M.white, 0.06, -0.3, 0.85, 1.62);
-    box(M.sky, 0.95, 0.85, 0.1, 0.65, 1.25, 1.52);
+    box(M.pane, 0.95, 0.85, 0.1, 0.65, 1.25, 1.52);
     box(M.white, 0.07, 0.85, 0.14, 0.65, 1.25, 1.54);
     box(M.white, 0.95, 0.07, 0.14, 0.65, 1.25, 1.54);
-    cyl(M.sky, 0.34, 0.34, 0.1, 0, 2.55, 1.52, Math.PI / 2);
-    for (const z of [-0.7, 0.55]) box(M.sky, 0.1, 0.85, 0.8, 1.52, 1.3, z);
+    cyl(M.pane, 0.34, 0.34, 0.1, 0, 2.55, 1.52, Math.PI / 2);
+    for (const z of [-0.7, 0.55]) box(M.pane, 0.1, 0.85, 0.8, 1.52, 1.3, z);
     box(M.sky, 1.1, 0.16, 0.6, -0.55, 0.18, 1.85);
   });
   d.part(0.45, 2.25, -0.9, ({ box }) => {
@@ -269,6 +382,7 @@ function home() {
   });
   tree(d, 0.7, -2.85, -1.2, 1.35);
   tree(d, 0.8, -2.8, 0.7, 0.85);
+  d.lamp = [0.4, 1.4, 2.4, 9];
   d.part(0.9, 1.75, 2.05, ({ box }) => {
     for (let i = 0; i < 8; i++) box(M.white, 0.13, 0.62, 0.1, -1.4 + i * 0.4, 0.42, 0);
     box(M.white, 3, 0.09, 0.07, 0, 0.5, 0);
@@ -299,7 +413,10 @@ function business() {
     }
     box(M.ink, 0.62, 0.4, 0.5, 0.95, 1.58, 0);
   });
-  d.part(0.55, 0, 0.8, ({ box }) => {
+  d.lamp = [0, 2.7, 0.3, 16];
+  d.part(0.55, 0, 0.8, ({ box, many }) => {
+    many(M.lamp, new T.SphereGeometry(0.075, 12, 8), Array.from({ length: 17 }, (_, i) =>
+      place(-2.4 + i * 0.3, 2.4 - 0.05 * Math.abs(Math.sin((i * Math.PI) / 4)), 1.56)));
     for (let i = 0; i < 9; i++)
       box(i % 2 ? M.white : M.accent, 0.56, 0.12, 1.9, -2.24 + i * 0.56, 3.2, 0.62, 0.42);
     for (let i = 0; i < 9; i++)
@@ -307,7 +424,7 @@ function business() {
   });
   d.part(0.7, 0, 0.55, ({ box, put }) => {
     box(M.ink, 3.2, 0.95, 0.18, 0, 4.25, 0);
-    put(M.white, extrude(rupee, 0.08, 0.01).scale(0.62, 0.62, 1), 0, 4.25, 0.1);
+    put(M.lamp, extrude(rupee, 0.08, 0.01).scale(0.62, 0.62, 1), 0, 4.25, 0.1);
   });
   d.part(0.85, 2.25, 1.75, ({ box, ball }) => {
     box(M.sky, 1.25, 0.6, 0.95, 0, 0.45, 0);
@@ -348,6 +465,7 @@ function deposit() {
     for (const s of [-1, 1]) box(M.white, 0.4, 3.9, 3, s * 1.9, 2.25, 0, 0, 0, 0, 0.14);
     box(M.deep, 3.7, 3.4, 0.3, 0, 2.25, -1.3);
     box(M.sky, 3.4, 0.1, 2.2, 0, 2.2, -0.1);
+    for (const y of [2.1, 3.72]) box(M.lamp, 3.1, 0.06, 0.08, 0, y, 0.9);
     // Bars below, coin stacks above.
     for (const [x, y, z] of [[-0.9, 0.86, 0.3], [0.1, 0.86, 0.3], [-0.4, 1.17, 0.3], [-0.9, 0.86, -0.5], [0.1, 0.86, -0.5]])
       box(M.accent, 0.9, 0.3, 0.5, x, y, z, 0, 0, 0, 0.07);
@@ -369,6 +487,7 @@ function deposit() {
     for (const y of [1.2, 2.25, 3.3]) cyl(M.deep, 0.12, 0.12, 0.5, 1.9, y, 0, 0, 0, Math.PI / 2);
   });
   hinge.add(slab);
+  d.lamp = [0, 3, 0.6, 12];
   // Hinged on the right, so the door opens away from the copy.
   d.root.scale.x = -1;
   d.tick = (t, p) => {
@@ -389,22 +508,16 @@ function cover() {
   person(d, 0.4, 1.2, 0.35, 1.28, M.sky);
   person(d, 0.5, 0.05, 1.3, 0.82, M.white);
   const R = 3.1;
-  const top = d.part(0.15, 0, 0, ({ put, cyl, ring, ball }) => {
+  d.part(0.15, 0, 0, ({ put, cyl, ring, ball }) => {
     cyl(M.ink, 0.075, 0.075, 4.9, 0, 2.55, 0);
     ring(M.ink, 0.3, 0.075, 0.3, 0.42, 0, Math.PI, 0, 0, Math.PI);
     for (let i = 0; i < 8; i++)
-      put(i % 2 ? M.white : M.accent, new T.SphereGeometry(R, 10, 14, (i * TAU) / 8, TAU / 8, 0, Math.PI * 0.42).scale(1, 0.62, 1), 0, 3.05, 0);
+      put(i % 2 ? M.clothWhite : M.clothRed, new T.SphereGeometry(R, 10, 14, (i * TAU) / 8, TAU / 8, 0, Math.PI * 0.42).scale(1, 0.62, 1), 0, 3.05, 0);
     ball(M.ink, 0.13, 0, 5.05, 0);
-  });
-  top.children.forEach((m) => {
-    if (m.material !== M.ink) {
-      m.material = m.material.clone();
-      m.material.side = T.DoubleSide;
-    }
   });
   const drops = new T.InstancedMesh(
     new T.CapsuleGeometry(0.028, 0.34, 3, 6),
-    new T.MeshBasicMaterial({ color: tone("lift") }),
+    paint(tone("lift"), 0.15, { through: 0.6 }),
     110,
   );
   const seeds = Array.from({ length: 110 }, (_, i) => {
@@ -531,6 +644,12 @@ function talk() {
     box(M.sky, 0.78, 0.03, 1.0, 0.02, 2.05, 0.25, 0, 0.3, 0, 0.01);
     for (let i = 0; i < 4; i++) box(M.deep, 0.5, 0.02, 0.05, 0.02 + (i - 1.5) * 0.06, 2.07, 0.25 + (i - 1.5) * 0.2, 0, 0.3, 0, 0.005);
   });
+  d.lamp = [0, 3, 0.2, 10];
+  d.part(0.35, 0.05, -0.55, ({ cyl, ball, ring }) => {
+    cyl(M.ink, 0.16, 0.2, 0.08, 0, 2.07, 0);
+    ball(M.lamp, 0.17, 0, 2.28, 0);
+    ring(M.ink, 0.2, 0.018, 0, 2.3, 0);
+  });
   for (const s of [-1, 1])
     d.part(0.45 + s * 0.12, s * 2.35, 0, ({ box, cyl }) => {
       const mat = s < 0 ? M.accent : M.white;
@@ -548,7 +667,7 @@ function mark() {
     put(M.type, extrude(logoN, 0.62, 0.03), 0, 1.28, -0.31),
   );
   d.parts[0].group.children[0].scale.set(1.55, 1.55, 1.55);
-  const cube = d.part(0, 0, 0, ({ box }) => box(M.accent, 1.27, 1.27, 1.27, 0, 0, 0));
+  const cube = d.part(0, 0, 0, ({ box }) => box(M.ember, 1.27, 1.27, 1.27, 0, 0, 0));
   d.tick = (t, p) => {
     const k = T.MathUtils.clamp((p - 0.45) / 0.45, 0, 1);
     cube.scale.setScalar(1);
@@ -559,4 +678,9 @@ function mark() {
   return d;
 }
 
+// Where the water lies at each stop: centre, then half width and half depth.
+export const pools = {
+  home: [-0.2, -0.5, 5.2, 3.7], business: [0, -0.5, 4.9, 3.6], invest: [0, -0.4, 5, 3], deposit: [0.35, -0.4, 4.2, 3.4],
+  cover: [0, -0.2, 4.6, 3.4], goals: [0, -0.3, 5, 3.8], sums: [0, -0.4, 4.7, 3], talk: [0, -0.1, 5.1, 4.2], mark: [0.2, -0.4, 4.4, 2.8],
+};
 export const districts = { personal, home, business, invest, deposit, cover, goals, sums, talk, mark };
