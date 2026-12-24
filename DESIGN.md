@@ -1,7 +1,5 @@
-# NKR Finances · Service edition
+# NKR Finances V1.1
 
-The first screen opens on personal loans. Make money move is now the tagline. Six service buttons update the headline, description and calculator preset or checklist. On smaller screens the buttons form a two-row grid below the illustration.
+Preserve the cream, black, cobalt and vermilion V1 poster with interactive coins. Use Big Shoulders Display for headings and Manrope for controls, calculations and long text. The service menu and directory preview a coin, home, chart, stack, vault or shield. Goal inputs feed the calculator or enquiry draft. The calculator pairs an approximate coin illustration with numeric totals and a proportional bar.
 
-Manrope carries navigation and body text. Instrument Serif italic and a coral stroke highlight the second word of the headline. The portrait is an AI-generated illustration, separate from the interactive Three.js rupees and SVG artwork.
-
-The original poster edition is preserved separately in versions/poster-v1 and versions/NKR-Poster-v1.zip.
+The ten page areas are navigation, hero, services, goals, calculators, company, illustrative stories, FAQs, enquiry and footer. Reduced motion disables automatic 3D movement, animated counts and smooth scrolling.

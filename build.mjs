@@ -2,7 +2,7 @@ import { build } from "esbuild";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 const read = (name) =>
   existsSync("src/" + name) ? readFileSync("src/" + name, "utf8") : "";
-const modules = ["scene", "calculator", "services", "main"];
+const modules = ["scene", "calculator", "services", "main", "experience"];
 await build({
   stdin: {
     contents: modules
@@ -18,7 +18,9 @@ await build({
 });
 writeFileSync(
   "public/style.css",
-  ["main", "calculator", "services"].map((n) => read(n + ".css")).join("\n"),
+  ["main", "calculator", "services", "experience"]
+    .map((n) => read(n + ".css"))
+    .join("\n"),
 );
 writeFileSync(
   "public/index.html",

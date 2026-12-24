@@ -1,18 +1,7 @@
 <section id="services" aria-labelledby="service-title">
   <div class="svc-poster">
     <h2 id="service-title">Our<br />services</h2>
-    <svg viewBox="-152 -152 304 304" aria-hidden="true">
-      <g stroke="currentColor" stroke-width=".62" fill="none"></g>
-      <text
-        x="0"
-        y="1"
-        text-anchor="middle"
-        dominant-baseline="central"
-        fill="currentColor"
-      >
-        01
-      </text>
-    </svg>
+    <div id="model-slot"><canvas id="model" aria-hidden="true"></canvas></div>
   </div>
   <div class="svc-list">
     <details name="service" open>
@@ -75,11 +64,14 @@
     <details name="service">
       <summary>Insurance</summary>
       <div>
-        <p>Compare policies side by side using this checklist.</p>
+        <p>Check each item as you review your policy.</p>
         <label><input type="checkbox" /> People covered and cover amount</label>
         <label><input type="checkbox" /> Exclusions and waiting periods</label>
         <label><input type="checkbox" /> Premiums and renewal terms</label>
-        <label><input type="checkbox" /> Claim process and documents</label>
+        <label><input type="checkbox" /> Claim process and documents</label
+        ><button type="button" id="ask-policy">
+          Prepare an insurance enquiry
+        </button>
       </div>
     </details>
   </div>

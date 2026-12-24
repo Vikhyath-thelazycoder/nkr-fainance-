@@ -1,5 +1,0 @@
-Indian one rupee, 2019. Both face textures by FlagKBwiki, Wikimedia Commons, CC0 1.0.
-https://commons.wikimedia.org/wiki/File:Indian_1_rupee_coin_(reverse.png
-https://commons.wikimedia.org/wiki/File:Indian_1_rupee_coin_(observe).png
-https://creativecommons.org/publicdomain/zero/1.0/
-Textures resized and encoded as WebP. Edge geometry, lighting and animation rendered in Three.js.

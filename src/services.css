@@ -3,10 +3,10 @@
   grid-template-columns: 42% 1fr;
   gap: 4%;
   padding: clamp(60px, 8vw, 150px) max(5vw, (100vw - 1520px)/2);
-  background: #faf9ff;
-  color: #19142e;
+  background: #f6f4ec;
+  color: #131515;
   border-top: 1px solid;
-  --svc-blue: #6540e8;
+  --svc-blue: #2547ed;
 }
 #services h2 {
   font:
@@ -32,7 +32,7 @@
 }
 #services details {
   counter-increment: svc;
-  border-top: 1px solid #19142e;
+  border-top: 1px solid #131515;
   padding: 0;
   margin: 0;
 }
@@ -114,7 +114,7 @@
   font: 22px Arial;
 }
 #services button:hover {
-  color: #19142e;
+  color: #131515;
 }
 @media (max-width: 760px) {
   #services {

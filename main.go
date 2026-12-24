@@ -15,5 +15,5 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	log.Fatal(http.ListenAndServe("127.0.0.1:8788", http.FileServer(http.FS(files))))
+	log.Fatal(http.ListenAndServe("127.0.0.1:8792", http.FileServer(http.FS(files))))
 }
