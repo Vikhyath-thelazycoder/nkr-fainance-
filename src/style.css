@@ -91,9 +91,12 @@ main, footer { position: relative; z-index: 1; }
 .stop { height: 150svh; }
 .hold { position: sticky; top: 0; height: 100svh; padding: var(--head) var(--pad) 0; display: flex; align-items: center; }
 #hero .hold { flex-direction: column; align-items: stretch; justify-content: space-between; padding-bottom: 5vh; }
-h1 { font-size: 18.2vw; font-weight: 900; line-height: 0.88; white-space: nowrap; margin-top: 2vh; pointer-events: none; transition: color 0.35s 0.1s; }
+h1 { font-size: 18.2vw; font-weight: 900; line-height: 0.88; white-space: nowrap; margin-top: 2vh; pointer-events: none; }
 h1 > span { display: block; }
+/* Set before first paint and dropped if the 3D cannot run, so the two headlines never overlap. */
 .world-on h1 { color: transparent; }
+/* world.js sets the opacity inline once it knows the scroll position. */
+.world-on :is(.index, .stop .stop-copy) { opacity: 0; }
 /* The 3D letters stand in for this text; selecting it must not reveal it. */
 .world-on h1 { user-select: none; -webkit-user-select: none; }
 .world-on :is(h1, h1 *)::selection { background: transparent; color: transparent; }

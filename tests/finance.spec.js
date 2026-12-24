@@ -179,11 +179,19 @@ test("Without WebGL the page still reads and calculates", async ({ page }) => {
   await page.screenshot({ path: "test-results/no-world.jpg", type: "jpeg", quality: 60 });
 });
 
-test("The 3D floor is the same cream as the page", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+for (const phone of [false, true]) for (const restored of [false, true]) test("The 3D floor is the same cream as the page" + (phone ? " on phones" : "") + (restored ? " after the context is restored" : ""), async ({ browser }) => {
+  const page = await browser.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, isMobile: phone, hasTouch: phone, reducedMotion: "reduce" });
   await page.goto(url);
   await page.waitForSelector("#world[data-ready=true]");
-  const shot = await page.screenshot({ clip: { x: 1400, y: 300, width: 30, height: 30 } });
+  if (restored) {
+    await page.evaluate(() => (window.gpu = document.querySelector("#world").getContext("webgl2").getExtension("WEBGL_lose_context")).loseContext());
+    await expect(page.locator("h1")).not.toHaveCSS("color", "rgba(0, 0, 0, 0)");
+    await page.evaluate(() => window.gpu.restoreContext());
+    await expect(page.locator("h1")).toHaveCSS("color", "rgba(0, 0, 0, 0)");
+  }
+  if (phone || restored) await page.locator("#personal").evaluate((el) => el.scrollIntoView());
+  await page.waitForTimeout(300);
+  const shot = await page.screenshot({ clip: { x: phone ? 10 : 1400, y: phone ? 90 : 300, width: 30, height: 30 } });
   const off = await page.evaluate(async (data) => {
     const image = await createImageBitmap(await (await fetch("data:image/png;base64," + data)).blob());
     const g = new OffscreenCanvas(30, 30).getContext("2d");
@@ -192,5 +200,86 @@ test("The 3D floor is the same cream as the page", async ({ page }) => {
     d.forEach((v, i) => i % 4 < 3 && (sum[i % 4] += v / 900));
     return Math.max(...[0xf4, 0xee, 0xe1].map((v, i) => Math.abs(v - sum[i])));
   }, shot.toString("base64"));
+  await page.close();
   expect(off).toBeLessThan(5);
+});
+
+for (const scrolled of [0, 250]) test("Reloading never flashes the plain headline or later sections" + (scrolled ? " mid-scroll" : ""), async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.route("**/app.js", async (route) => {
+    await new Promise((done) => setTimeout(done, 400));
+    await route.continue();
+  });
+  await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), scrolled);
+  await page.addInitScript(() => {
+    window.flashes = [];
+    const look = () => {
+      const h1 = document.querySelector("h1"), copy = document.querySelector("#personal .stop-copy"), index = document.querySelector(".index");
+      if (h1 && getComputedStyle(h1).color !== "rgba(0, 0, 0, 0)") window.flashes.push("headline");
+      if (copy && scrollY < 300 && getComputedStyle(copy).opacity > 0) window.flashes.push("section");
+      if (index && scrollY < 300 && getComputedStyle(index).opacity > 0) window.flashes.push("index");
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await page.reload();
+  await ready(page);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => [...new Set(window.flashes)])).toEqual([]);
+});
+
+test("If the script never arrives the headline and sections still show", async ({ page }) => {
+  await page.route("**/app.js", (route) => route.abort());
+  await page.reload();
+  await expect(page.locator("h1")).not.toHaveCSS("color", "rgba(0, 0, 0, 0)");
+  await expect(page.locator("#personal .stop-copy")).toHaveCSS("opacity", "1");
+});
+
+test("Phones draw a lighter scene", async ({ browser }) => {
+  const work = async (phone) => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: phone, hasTouch: phone, reducedMotion: "no-preference" });
+    await page.addInitScript(() => {
+      window.draws = 0;
+      for (const name of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced"]) {
+        const real = WebGL2RenderingContext.prototype[name];
+        WebGL2RenderingContext.prototype[name] = function (...args) { window.draws++; return real.apply(this, args); };
+      }
+    });
+    await page.goto(url);
+    await ready(page);
+    await page.locator("#home").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    await page.waitForTimeout(1500);
+    const result = await page.evaluate(async () => {
+      const frame = () => new Promise(requestAnimationFrame);
+      await frame();
+      const from = window.draws;
+      for (let i = 0; i < 20; i++) await frame();
+      return { draws: (window.draws - from) / 20, width: document.querySelector("#world").width };
+    });
+    await page.screenshot({ path: `test-results/home-${phone ? "phone" : "full"}.png` });
+    await page.close();
+    return result;
+  };
+  const full = await work(false), phone = await work(true);
+  expect(phone.draws).toBeLessThan(full.draws * 0.75);
+  expect(phone.width).toBeLessThanOrEqual(390 * 1.5);
+});
+
+for (const [name, body] of [["cannot be parsed", "let = = 1;"], ["throws", "throw new Error('stop');"]])
+  test("If the script " + name + " the page still reads", async ({ page }) => {
+    await page.route("**/app.js", (route) => route.fulfill({ body, contentType: "text/javascript" }));
+    await page.reload();
+    await expect(page.locator("h1")).not.toHaveCSS("color", "rgba(0, 0, 0, 0)");
+    await expect(page.locator("#personal .stop-copy")).toHaveCSS("opacity", "1");
+  });
+
+test("A slow script shows the headline, then hands over to the 3D", async ({ page }) => {
+  let release;
+  const held = new Promise((done) => (release = done));
+  await page.route("**/app.js", async (route) => { await held; await route.continue(); });
+  await page.reload({ waitUntil: "commit" });
+  await expect(page.locator("h1")).not.toHaveCSS("color", "rgba(0, 0, 0, 0)");
+  release();
+  await ready(page);
+  await expect(page.locator("h1")).toHaveCSS("color", "rgba(0, 0, 0, 0)");
 });

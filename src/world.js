@@ -10,6 +10,8 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const canvas = document.querySelector("#world");
 const hero = document.querySelector("#hero");
 const stops = [...document.querySelectorAll("[data-stop]")];
+// Phones: no reflection pass, fog or occlusion, and fewer pixels. Decided once, at load.
+const light = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
 const FOV = 24,
   R = 0.95;
 
@@ -85,25 +87,28 @@ function start() {
   renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   // Alpha is the bloom mask, so the empty floor clears to none.
-  renderer.setClearColor(lit("ground"), 0);
   const scene = new T.Scene();
-  scene.environment = skylight(renderer);
+  function prepare() {
+    renderer.setClearColor(lit("ground"), 0);
+    scene.environment = skylight(renderer);
+  }
+  prepare();
   scene.environmentIntensity = 0.42;
   const camera = new T.PerspectiveCamera(FOV, 1, 1, 220);
   scene.add(new T.HemisphereLight(0xffffff, 0x9fb0ff, 1.1));
   const sun = new T.DirectionalLight(0xfff4e4, 6.4);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(light ? 1024 : 2048);
   sun.shadow.radius = 5;
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.03;
   // One warm lamp, carried to whichever stop is on screen.
   const lamp = new T.PointLight(0xffb052, 0, 9, 1.6);
   scene.add(sun, sun.target, lamp);
-  const post = makePost(renderer, sun);
+  const post = makePost(renderer, sun, light);
 
   // Planar reflection: the same scene from below the floor, into a small picture.
-  const mirror = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
+  const mirror = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, generateMipmaps: !light, minFilter: light ? T.LinearFilter : T.LinearMipmapLinearFilter });
   const below = new T.PerspectiveCamera();
   below.matrixAutoUpdate = true;
   const mirrorAt = { texture: { value: mirror.texture }, matrix: { value: new T.Matrix4() } };
@@ -340,7 +345,7 @@ function start() {
     intro = calm.matches ? 1 : 0,
     last_ = performance.now(),
     raf = 0,
-    ratio = Math.min(devicePixelRatio, 1.75),
+    ratio = Math.min(devicePixelRatio, light ? 1.5 : 1.75),
     slow = 0,
     hovered = null;
   const pointer = new T.Vector2(),
@@ -354,7 +359,12 @@ function start() {
     renderer.setSize(w, h, false);
     const [pw, ph] = [Math.floor(w * ratio), Math.floor(h * ratio)];
     post.resize(pw, ph);
-    mirror.setSize(pw >> 1, ph >> 1);
+    if (light) {
+      // A mirror of the bare floor: polished surfaces then show the plain page colour.
+      // It has no mipmaps, because clear() would leave them black.
+      renderer.setRenderTarget(mirror);
+      renderer.clear();
+    } else mirror.setSize(pw >> 1, ph >> 1);
     motes.material.uniforms.uSize.value = sparks.material.uniforms.uSize.value = (ph / 2) / Math.tan(T.MathUtils.degToRad(FOV / 2));
     camera.aspect = w / h;
     wide = !matchMedia("(max-width: 900px) and (max-aspect-ratio: 1/1)").matches;
@@ -487,7 +497,7 @@ function start() {
     motes.material.uniforms.uAround.value.copy(look);
     throwSparks(still ? 0 : dt);
     renderer.shadowMap.needsUpdate = true;
-    reflect();
+    if (!light) reflect();
     renderer.setRenderTarget(post.view);
     renderer.clear();
     renderer.render(scene, camera);
@@ -577,6 +587,11 @@ function start() {
   canvas.addEventListener("webglcontextlost", () =>
     document.documentElement.classList.remove("world-on"),
   );
+  canvas.addEventListener("webglcontextrestored", () => {
+    document.documentElement.classList.add("world-on");
+    prepare(); // both are lost with the context
+    resize();
+  });
   resize();
   onScroll();
 }
@@ -585,7 +600,7 @@ if (canvas) {
   try {
     start();
   } catch (error) {
-    document.documentElement.classList.add("no-world");
+    document.documentElement.classList.replace("world-on", "no-world");
     console.warn("3D unavailable", error);
   }
 }

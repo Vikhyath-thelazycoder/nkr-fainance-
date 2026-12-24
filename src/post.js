@@ -8,10 +8,10 @@ const pass = (fragmentShader, uniforms, more) =>
 const LEVELS = 5;
 
 // Scene in linear light -> occlusion and fog at half size -> bloom -> ACES -> grade.
-export function makePost(renderer, sun) {
+export function makePost(renderer, sun, light) {
   const quad = new FullScreenQuad();
   const float = { type: T.HalfFloatType, depthBuffer: false };
-  const view = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 });
+  const view = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: light ? 2 : 4 });
   view.depthTexture = new T.DepthTexture(4, 4, T.UnsignedIntType);
   const air = new T.WebGLRenderTarget(4, 4, float),
     soft = new T.WebGLRenderTarget(4, 4, float);
@@ -105,7 +105,7 @@ export function makePost(renderer, sun) {
       #include <colorspace_fragment>
       gl_FragColor.rgb += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
     }`, {
-    uView: { value: view.texture }, uAir: { value: soft.texture }, uGlow: { value: glow[0].texture }, uRich: { value: 1 },
+    uView: { value: view.texture }, uAir: { value: soft.texture }, uGlow: { value: glow[0].texture }, uRich: { value: light ? 0 : 1 },
     uSunMist: { value: untone(new T.Color("#f3f7ff")) }, uShadeMist: { value: lit("line") },
   }, { toneMapped: true });
 

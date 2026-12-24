@@ -13,7 +13,11 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%232547ed' d='M1 8h10l13 13v-9h9v21H24L10 18v15H1z'/%3E%3Cpath fill='%23fa542d' d='M25 1h8v9h-8z'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="style.css" />
     <script>
-      document.documentElement.classList.add("js");
+      document.documentElement.classList.add("js", "world-on");
+      // The 3D letters replace the headline. Show the text if they fail or take over 3 seconds.
+      const plain = () => document.querySelector("#world")?.dataset.ready || document.documentElement.classList.remove("world-on");
+      addEventListener("error", plain);
+      setTimeout(plain, 3000);
     </script>
   </head>
   <body id="top">
@@ -316,6 +320,6 @@
       <h2></h2>
       <p></p>
     </dialog>
-    <script src="app.js" defer></script>
+    <script src="app.js" defer onerror="document.documentElement.className = 'no-world'"></script>
   </body>
 </html>
