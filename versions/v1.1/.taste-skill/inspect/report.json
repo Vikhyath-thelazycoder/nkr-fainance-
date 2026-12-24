@@ -1,0 +1,2268 @@
+{
+ "url": "http://127.0.0.1:8844",
+ "at": "2026-12-20T15:12:29.303Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.75,
+    0.31,
+    1,
+    0.61,
+    0.6
+   ],
+   "motion": {
+    "elements": 2,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 2,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 4086,
+     "screens": 4.5,
+     "words": 188,
+     "img": 0,
+     "video": 0,
+     "canvas": 2,
+     "svg": 6,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "MAKE MONEY MOVE.",
+     "words": 3,
+     "chars": 16,
+     "lines": 2,
+     "size": 288,
+     "vw": 20,
+     "font": "Display",
+     "weight": 900,
+     "tracking": -0.022,
+     "leading": 0.87,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.91,
+     "top": 140,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "MAKE MONEY MOVE.",
+     "words": 3,
+     "lines": 2,
+     "size": 288,
+     "font": "Display"
+    },
+    "headings": [
+     {
+      "text": "MAKE MONEY MOVE.",
+      "words": 3,
+      "chars": 16,
+      "lines": 2,
+      "size": 288,
+      "vw": 20,
+      "font": "Display",
+      "weight": 900,
+      "tracking": -0.022,
+      "leading": 0.87,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 140,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "OUR SERVICES",
+      "words": 2,
+      "chars": 12,
+      "lines": 2,
+      "size": 136.8,
+      "vw": 9.5,
+      "font": "Display",
+      "weight": 730,
+      "tracking": -0.025,
+      "leading": 0.93,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 973,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Personal loans",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 36.7,
+      "vw": 2.5,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 974,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Home loans",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 36.7,
+      "vw": 2.5,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 1237,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Business loans",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 36.7,
+      "vw": 2.5,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 1333,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Investments",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 36.7,
+      "vw": 2.5,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 1429,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Fixed deposits",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 36.7,
+      "vw": 2.5,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 1525,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Insurance",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 36.7,
+      "vw": 2.5,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 1621,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Run the numbers.",
+      "words": 3,
+      "chars": 16,
+      "lines": 2,
+      "size": 120.2,
+      "vw": 8.3,
+      "font": "Manrope",
+      "weight": 800,
+      "tracking": -0.078,
+      "leading": 0.91,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.4,
+      "top": 1926,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "₹21,247",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 91.2,
+      "vw": 6.3,
+      "font": "Manrope",
+      "weight": 800,
+      "tracking": -0.07,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.4,
+      "top": 2254,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "BEHIND NKR",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 100.8,
+      "vw": 7,
+      "font": "Display",
+      "weight": 850,
+      "tracking": -0.035,
+      "leading": 0.98,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 2833,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "We make tools for everyday money decisions in India. Try a different loan term, test a monthly savings habit, or compare deposit amounts. The numbers stay in your browser.",
+      "words": 29,
+      "chars": 171,
+      "lines": 4,
+      "size": 30.2,
+      "vw": 2.1,
+      "font": "Manrope",
+      "weight": 600,
+      "tracking": -0.045,
+      "leading": 1.38,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.49,
+      "top": 2833,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "GOOD TO KNOW",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 100.8,
+      "vw": 7,
+      "font": "Display",
+      "weight": 850,
+      "tracking": -0.035,
+      "leading": 0.98,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 3230,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "NKR FINANCES",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 216,
+      "vw": 15,
+      "font": "Display",
+      "weight": 900,
+      "tracking": -0.045,
+      "leading": 1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 3755,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 14,
+     "maxLines": 4,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 1,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Manrope",
+       "share": 0.97,
+       "mono": false
+      },
+      {
+       "family": "Display",
+       "share": 0.03,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      25,
+      27,
+      30,
+      37,
+      91,
+      101,
+      120,
+      137,
+      216,
+      288
+     ],
+     "sizeCount": 17,
+     "notLoaded": [],
+     "body": {
+      "font": "Manrope",
+      "size": 16.6,
+      "leading": 1.55,
+      "weight": 500,
+      "tracking": 0,
+      "contrast": 16.6
+     },
+     "measureChars": 69,
+     "max": {
+      "size": 288,
+      "vw": 20,
+      "font": "Display",
+      "text": "Make money"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0.09,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f6f4ec",
+     "bodyBgHsl": {
+      "h": 48,
+      "s": 0.36,
+      "l": 0.95
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f6f4ec",
+       "top": 857,
+       "hsl": {
+        "h": 48,
+        "s": 0.36,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#2547ed",
+       "top": 1833,
+       "hsl": {
+        "h": 230,
+        "s": 0.85,
+        "l": 0.54
+       }
+      },
+      {
+       "color": "#ffc6ae",
+       "top": 2717,
+       "hsl": {
+        "h": 18,
+        "s": 1,
+        "l": 0.84
+       }
+      },
+      {
+       "color": "#131515",
+       "top": 3755,
+       "hsl": {
+        "h": 180,
+        "s": 0.05,
+        "l": 0.08
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#131515",
+       "share": 0.81
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.14
+      },
+      {
+       "color": "#2547ed",
+       "share": 0.05
+      },
+      {
+       "color": "#f6f4ec",
+       "share": 0.01
+      },
+      {
+       "color": "#fa542d",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#2547ed",
+      "hsl": {
+       "h": 230,
+       "s": 0.85,
+       "l": 0.54
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 54,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Start planning"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 17,
+     "hairlineSamples": [
+      "section#services 1440px",
+      "div.svc-list 700px",
+      "details 700px",
+      "details 700px",
+      "details 700px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 973
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 0.3
+     }
+    ],
+    "nav": {
+     "links": 6,
+     "fixed": false,
+     "height": 104,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "manrope",
+     "display"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 4086,
+    "margins": {
+     "left": 72,
+     "right": 75
+    },
+    "sections": [
+     {
+      "sel": "section.cover",
+      "tag": "section",
+      "top": 104,
+      "height": 753,
+      "words": 18,
+      "media": 0,
+      "middle": 532,
+      "heading": {
+       "text": "move",
+       "size": 288,
+       "tag": "h1"
+      },
+      "left": 65,
+      "right": 75,
+      "textLeft": 65,
+      "textRight": 75,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#services",
+      "tag": "section",
+      "top": 857,
+      "height": 976,
+      "words": 153,
+      "media": 1,
+      "middle": 257,
+      "heading": {
+       "text": "Our",
+       "size": 137,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 243,
+      "textLeft": 72,
+      "textRight": 243,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#calculators",
+      "tag": "section",
+      "top": 1833,
+      "height": 885,
+      "words": 47,
+      "media": 1,
+      "middle": 43,
+      "heading": {
+       "text": "Run the",
+       "size": 120,
+       "tag": "h2"
+      },
+      "left": 86,
+      "right": 86,
+      "textLeft": 86,
+      "textRight": 86,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#about",
+      "tag": "section",
+      "top": 2717,
+      "height": 397,
+      "words": 31,
+      "media": 0,
+      "middle": 202,
+      "heading": {
+       "text": "Behind NKR",
+       "size": 101,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 79,
+      "textLeft": 72,
+      "textRight": 79,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#faq",
+      "tag": "section",
+      "top": 3115,
+      "height": 640,
+      "words": 117,
+      "media": 0,
+      "middle": 86,
+      "heading": {
+       "text": "Good to know",
+       "size": 101,
+       "tag": "h2"
+      },
+      "left": 72,
+      "right": 164,
+      "textLeft": 72,
+      "textRight": 164,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 3755,
+      "height": 331,
+      "words": 2,
+      "media": 1,
+      "middle": 104,
+      "heading": {
+       "text": "NKR Finances",
+       "size": 216,
+       "tag": "a"
+      },
+      "left": 72,
+      "right": 72,
+      "textLeft": 72,
+      "textRight": 338,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "MAKE MONEY MOVE.",
+      "size": 288,
+      "top": 140,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 65,
+      "n": 6
+     },
+     {
+      "x": 665,
+      "n": 5
+     },
+     {
+      "x": 721,
+      "n": 5
+     },
+     {
+      "x": 86,
+      "n": 2
+     },
+     {
+      "x": 166,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 19,
+    "bodySize": 17,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.06,
+    "voidBox": {
+     "x": 0,
+     "y": 780,
+     "w": 660,
+     "h": 120
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.73,
+    0.53,
+    1,
+    0.67,
+    0.52
+   ],
+   "motion": {
+    "elements": 3,
+    "css": 0,
+    "transitions": 1,
+    "scripted": 2,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 4416,
+     "screens": 4.3,
+     "words": 183,
+     "img": 0,
+     "video": 0,
+     "canvas": 2,
+     "svg": 6,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "MOVE.",
+     "words": 1,
+     "chars": 5,
+     "lines": 1,
+     "size": 276.5,
+     "vw": 36,
+     "font": "Display",
+     "weight": 900,
+     "tracking": -0.014,
+     "leading": 0.91,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.91,
+     "top": 286,
+     "tag": "span",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "MAKE MONEY MOVE.",
+     "words": 3,
+     "lines": 2,
+     "size": 176.6,
+     "font": "Display"
+    },
+    "headings": [
+     {
+      "text": "MOVE.",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 276.5,
+      "vw": 36,
+      "font": "Display",
+      "weight": 900,
+      "tracking": -0.014,
+      "leading": 0.91,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 286,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "OUR SERVICES",
+      "words": 2,
+      "chars": 12,
+      "lines": 2,
+      "size": 73,
+      "vw": 9.5,
+      "font": "Display",
+      "weight": 730,
+      "tracking": -0.025,
+      "leading": 0.93,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 1123,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Run the numbers.",
+      "words": 3,
+      "chars": 16,
+      "lines": 2,
+      "size": 96,
+      "vw": 12.5,
+      "font": "Manrope",
+      "weight": 800,
+      "tracking": -0.078,
+      "leading": 0.91,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 1793,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "₹21,247",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 102,
+      "vw": 13.3,
+      "font": "Manrope",
+      "weight": 800,
+      "tracking": -0.07,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 2593,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "BEHIND NKR",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 107.5,
+      "vw": 14,
+      "font": "Display",
+      "weight": 850,
+      "tracking": -0.035,
+      "leading": 0.98,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3138,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "GOOD TO KNOW",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 107.5,
+      "vw": 14,
+      "font": "Display",
+      "weight": 850,
+      "tracking": -0.035,
+      "leading": 0.98,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3603,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "NKR FINANCES",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 115.2,
+      "vw": 15,
+      "font": "Display",
+      "weight": 900,
+      "tracking": -0.045,
+      "leading": 1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 4239,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 1,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Manrope",
+       "share": 0.97,
+       "mono": false
+      },
+      {
+       "family": "Display",
+       "share": 0.03,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      22,
+      23,
+      24,
+      73,
+      96,
+      102,
+      108,
+      115,
+      177,
+      277
+     ],
+     "sizeCount": 17,
+     "notLoaded": [],
+     "body": {
+      "font": "Manrope",
+      "size": 15,
+      "leading": 1.55,
+      "weight": 500,
+      "tracking": 0,
+      "contrast": 16.6
+     },
+     "measureChars": 69,
+     "max": {
+      "size": 276.5,
+      "vw": 36,
+      "font": "Display",
+      "text": "move"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0.09,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "Exclusions and waiting periods",
+      "above": "Run the numbers.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 1761
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f6f4ec",
+     "bodyBgHsl": {
+      "h": 48,
+      "s": 0.36,
+      "l": 0.95
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f6f4ec",
+       "top": 1060,
+       "hsl": {
+        "h": 48,
+        "s": 0.36,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#2547ed",
+       "top": 1737,
+       "hsl": {
+        "h": 230,
+        "s": 0.85,
+        "l": 0.54
+       }
+      },
+      {
+       "color": "#ffc6ae",
+       "top": 3023,
+       "hsl": {
+        "h": 18,
+        "s": 1,
+        "l": 0.84
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#131515",
+       "share": 0.8
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.14
+      },
+      {
+       "color": "#2547ed",
+       "share": 0.05
+      },
+      {
+       "color": "#f6f4ec",
+       "share": 0.01
+      },
+      {
+       "color": "#fa542d",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#2547ed",
+      "hsl": {
+       "h": 230,
+       "s": 0.85,
+       "l": 0.54
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 1,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Start planning"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 3,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 17,
+     "hairlineSamples": [
+      "section#services 768px",
+      "div.svc-list 373px",
+      "details 373px",
+      "details 373px",
+      "details 373px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 0.25
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 72,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "manrope",
+     "display"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 4416,
+    "margins": {
+     "left": 38,
+     "right": 38
+    },
+    "sections": [
+     {
+      "sel": "section.cover",
+      "tag": "section",
+      "top": 72,
+      "height": 988,
+      "words": 20,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "move",
+       "size": 276,
+       "tag": "h1"
+      },
+      "left": 35,
+      "right": 34,
+      "textLeft": 35,
+      "textRight": 34,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#services",
+      "tag": "section",
+      "top": 1060,
+      "height": 677,
+      "words": 144,
+      "media": 1,
+      "middle": 143,
+      "heading": {
+       "text": "Our",
+       "size": 73,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 39,
+      "textLeft": 38,
+      "textRight": 39,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#calculators",
+      "tag": "section",
+      "top": 1737,
+      "height": 1286,
+      "words": 47,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Run the",
+       "size": 96,
+       "tag": "h2"
+      },
+      "left": 46,
+      "right": 46,
+      "textLeft": 46,
+      "textRight": 46,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#about",
+      "tag": "section",
+      "top": 3023,
+      "height": 465,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Behind NKR",
+       "size": 108,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 52,
+      "textLeft": 38,
+      "textRight": 52,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#faq",
+      "tag": "section",
+      "top": 3488,
+      "height": 751,
+      "words": 117,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Good to know",
+       "size": 108,
+       "tag": "h2"
+      },
+      "left": 38,
+      "right": 119,
+      "textLeft": 38,
+      "textRight": 119,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer",
+      "tag": "footer",
+      "top": 4239,
+      "height": 177,
+      "words": 2,
+      "media": 0,
+      "middle": 55,
+      "heading": {
+       "text": "NKR Finances",
+       "size": 115,
+       "tag": "a"
+      },
+      "left": 38,
+      "right": 38,
+      "textLeft": 38,
+      "textRight": 180,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "MAKE MONEY MOVE.",
+      "size": 177,
+      "top": 118,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 35,
+      "n": 11
+     },
+     {
+      "x": 393,
+      "n": 5
+     },
+     {
+      "x": 46,
+      "n": 2
+     },
+     {
+      "x": 165,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 19,
+    "bodySize": 15,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.69,
+    0.65,
+    1,
+    0.79,
+    0.73
+   ],
+   "motion": {
+    "elements": 0,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 3749,
+     "screens": 4.4,
+     "words": 183,
+     "img": 0,
+     "video": 0,
+     "canvas": 2,
+     "svg": 6,
+     "sections": 5,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "MOVE.",
+     "words": 1,
+     "chars": 5,
+     "lines": 1,
+     "size": 140.4,
+     "vw": 36,
+     "font": "Display",
+     "weight": 900,
+     "tracking": -0.014,
+     "leading": 0.91,
+     "upper": true,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.91,
+     "top": 181,
+     "tag": "span",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "MAKE MONEY MOVE.",
+     "words": 3,
+     "lines": 2,
+     "size": 89.7,
+     "font": "Display"
+    },
+    "headings": [
+     {
+      "text": "MOVE.",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 140.4,
+      "vw": 36,
+      "font": "Display",
+      "weight": 900,
+      "tracking": -0.014,
+      "leading": 0.91,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 181,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "OUR SERVICES",
+      "words": 2,
+      "chars": 12,
+      "lines": 2,
+      "size": 46.8,
+      "vw": 12,
+      "font": "Display",
+      "weight": 730,
+      "tracking": -0.025,
+      "leading": 0.93,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 773,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Personal loans",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 916,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Home loans",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1164,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Business loans",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1230,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Investments",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1295,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Fixed deposits",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1361,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Insurance",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope",
+      "weight": 650,
+      "tracking": -0.055,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1426,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Run the numbers.",
+      "words": 3,
+      "chars": 16,
+      "lines": 2,
+      "size": 62.4,
+      "vw": 16,
+      "font": "Manrope",
+      "weight": 800,
+      "tracking": -0.078,
+      "leading": 0.91,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 1607,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "₹21,247",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 54.9,
+      "vw": 14.1,
+      "font": "Manrope",
+      "weight": 800,
+      "tracking": -0.07,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 2332,
+      "tag": "strong",
+      "kind": "heading"
+     },
+     {
+      "text": "BEHIND NKR",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 54.6,
+      "vw": 14,
+      "font": "Display",
+      "weight": 850,
+      "tracking": -0.035,
+      "leading": 0.98,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2782,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "GOOD TO KNOW",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 54.6,
+      "vw": 14,
+      "font": "Display",
+      "weight": 850,
+      "tracking": -0.035,
+      "leading": 0.98,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3124,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "NKR FINANCES",
+      "words": 2,
+      "chars": 12,
+      "lines": 1,
+      "size": 58.5,
+      "vw": 15,
+      "font": "Display",
+      "weight": 900,
+      "tracking": -0.045,
+      "leading": 1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 3660,
+      "tag": "a",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 13,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 1,
+     "medianWords": 2,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Manrope",
+       "share": 0.97,
+       "mono": false
+      },
+      {
+       "family": "Display",
+       "share": 0.03,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      22,
+      24,
+      47,
+      55,
+      59,
+      62,
+      90,
+      140
+     ],
+     "sizeCount": 15,
+     "notLoaded": [],
+     "body": {
+      "font": "Manrope",
+      "size": 15,
+      "leading": 1.55,
+      "weight": 500,
+      "tracking": 0,
+      "contrast": 16.6
+     },
+     "measureChars": 39,
+     "max": {
+      "size": 140.4,
+      "vw": 36,
+      "font": "Display",
+      "text": "move"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0.09,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "Exclusions and waiting periods",
+      "above": "Run the numbers.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 1576
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#f6f4ec",
+     "bodyBgHsl": {
+      "h": 48,
+      "s": 0.36,
+      "l": 0.95
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f6f4ec",
+       "top": 695,
+       "hsl": {
+        "h": 48,
+        "s": 0.36,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#2547ed",
+       "top": 1551,
+       "hsl": {
+        "h": 230,
+        "s": 0.85,
+        "l": 0.54
+       }
+      },
+      {
+       "color": "#ffc6ae",
+       "top": 2724,
+       "hsl": {
+        "h": 18,
+        "s": 1,
+        "l": 0.84
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#131515",
+       "share": 0.8
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.14
+      },
+      {
+       "color": "#2547ed",
+       "share": 0.05
+      },
+      {
+       "color": "#f6f4ec",
+       "share": 0.01
+      },
+      {
+       "color": "#fa542d",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#2547ed",
+      "hsl": {
+       "h": 230,
+       "s": 0.85,
+       "l": 0.54
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 1,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Start planning"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 3,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 17,
+     "hairlineSamples": [
+      "section#services 390px",
+      "div.svc-list 351px",
+      "details 351px",
+      "details 351px",
+      "details 351px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 0,
+     "boxRadius": 0,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "canvas",
+      "ratio": 0.27
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 72,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "manrope",
+     "display"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 3749,
+    "margins": {
+     "left": 20,
+     "right": 18
+    },
+    "sections": [
+     {
+      "sel": "section.cover",
+      "tag": "section",
+      "top": 72,
+      "height": 623,
+      "words": 20,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "move",
+       "size": 140,
+       "tag": "h1"
+      },
+      "left": 18,
+      "right": 17,
+      "textLeft": 18,
+      "textRight": 17,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#services",
+      "tag": "section",
+      "top": 695,
+      "height": 856,
+      "words": 144,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Our",
+       "size": 47,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#calculators",
+      "tag": "section",
+      "top": 1551,
+      "height": 1172,
+      "words": 47,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Run the",
+       "size": 62,
+       "tag": "h2"
+      },
+      "left": 23,
+      "right": 23,
+      "textLeft": 23,
+      "textRight": 23,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#about",
+      "tag": "section",
+      "top": 2724,
+      "height": 342,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Behind NKR",
+       "size": 55,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#faq",
+      "tag": "section",
+      "top": 3065,
+      "height": 594,
+      "words": 100,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Good to know",
+       "size": 55,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 22,
+      "textLeft": 20,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "MAKE MONEY MOVE.",
+      "size": 90,
+      "top": 95,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 18,
+      "n": 13
+     },
+     {
+      "x": 46,
+      "n": 5
+     },
+     {
+      "x": 84,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 19,
+    "bodySize": 15,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "statement-length",
+   "width": 1440,
+   "message": "1 large-set statement(s) run past 3 lines at 1440px: \"We make tools for everyday money decisio…\" → 4 lines at 30.2px",
+   "fix": "A statement set large is about 30 words. Cut it, or set the rest as ordinary body text."
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "17 thin rule(s)/divider line(s): section#services 1440px | div.svc-list 700px | details 700px | details 700px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (page background #f6f4ec, section #f6f4ec, text #f6f4ec).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "17 different font sizes (13, 16, 17, 18, 19, 21, 22, 25, 27, 30, 37, 91, 101, 120, 137, 216, 288).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 0 picture(s) on the page (0 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "font-not-dealt",
+   "width": 1440,
+   "message": "The sheet dealt Newsreader and Newsreader, but the page renders Manrope, Display.",
+   "fix": "Load the dealt face (the link on the sheet) and put it first in font-family. A build that falls back to a default face lands on the default look."
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 1440,
+   "message": "Large text lies under another element at some scroll position: \"MAKE MONEY\" (screen 1, 25% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Only 2 element(s) moved while the page loaded and scrolled.",
+   "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 768,
+   "message": "1 eyebrow/kicker label(s) above headings: \"Exclusions and waiting periods\" above \"Run the numbers.\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "body-size",
+   "width": 768,
+   "message": "Body text is 15px.",
+   "fix": "Body copy 16–20px."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/vikhyathmgowda007/Developer/finance/.taste-skill/inspect/desktop-fold.jpg",
+   "pages": [
+    "/Users/vikhyathmgowda007/Developer/finance/.taste-skill/inspect/desktop-page-01.jpg",
+    "/Users/vikhyathmgowda007/Developer/finance/.taste-skill/inspect/desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/vikhyathmgowda007/Developer/finance/.taste-skill/inspect/tablet-fold.jpg",
+   "pages": [
+    "/Users/vikhyathmgowda007/Developer/finance/.taste-skill/inspect/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/vikhyathmgowda007/Developer/finance/.taste-skill/inspect/mobile-fold.jpg",
+   "pages": [
+    "/Users/vikhyathmgowda007/Developer/finance/.taste-skill/inspect/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

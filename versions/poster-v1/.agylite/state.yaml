@@ -1,0 +1,26 @@
+schema_version: 1
+project:
+  name: finance
+  project_id: ea4063931db77d34
+  created: '2026-12-20T15:10:57+00:00'
+  stage: existing
+stack:
+- node
+- go
+plan:
+  path: docs/IMPLEMENTATION_PLAN.md
+  current_phase: null
+answers:
+  design-md-approved: Owner chose all three in chat
+verification:
+  mode: tests-and-browser
+  browser_verification: enabled
+  simulator_recording_loop: disabled
+  last:
+    task: null
+    result: FAILED
+    evidence: .agylite/evidence/20261220T151248859190Z.json
+    at: '2026-12-20T15:12:48+00:00'
+  last_task: null
+updated: '2026-12-20T15:12:48+00:00'
+pending_questions: []

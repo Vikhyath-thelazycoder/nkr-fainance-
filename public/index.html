@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NKR Finances — Make money move</title>
+    <meta
+      name="description"
+      content="Explore loan repayments, SIP contributions and fixed deposits in Indian rupees with NKR Finances."
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="serif.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <header class="mast">
+      <a class="brand" href="#top"
+        ><svg
+          width="50"
+          height="40"
+          viewBox="0 0 50 40"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 36 9 4H20L11 36ZM14 36 23 4H26L33 18 37 4H49L40 36H29L22 22 18 36Z"
+          /></svg
+        >NKR <span>Finances</span></a
+      >
+      <nav id="nav">
+        <a href="#services">Services</a><a href="#calculators">Calculators</a
+        ><a href="#about">About us</a><a href="#faq">FAQs</a>
+      </nav>
+      <a class="pill" href="#calculators"
+        >Try calculators
+        <svg class="arrow" viewBox="0 0 24 24">
+          <path d="M4 20 20 4 M5 4h15v15" /></svg
+      ></a>
+      <button
+        aria-label="Menu"
+        aria-controls="nav"
+        aria-expanded="false"
+        id="toggle"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+    <main>
+      <section class="cover" aria-label="Explore financial services">
+        <div class="story">
+          <div class="tag">
+            <svg viewBox="0 0 30 30">
+              <path
+                d="M15 0v30M0 15h30M4 4l22 22M4 26 26 4"
+                stroke="currentColor"
+                stroke-width="4"
+              />
+            </svg>
+            Make money move
+          </div>
+          <div id="feature" aria-live="polite">
+            <h1>
+              <span id="topic">Personal</span>
+              <em
+                ><span id="kind">loans.</span
+                ><svg viewBox="0 0 260 28" preserveAspectRatio="none">
+                  <path
+                    d="M3 22Q103 -3 256 11Q150 9 81 24"
+                    stroke="#ff714e"
+                    fill="none"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></em>
+            </h1>
+            <p id="pitch">
+              Planning a wedding, a trip or a big purchase? See how a personal
+              loan fits your monthly budget.
+            </p>
+          </div>
+          <div class="actions">
+            <button class="action">
+              <span>Calculate EMI</span
+              ><svg class="arrow" viewBox="0 0 24 24">
+                <path d="M2 12h20m-9-9 9 9-9 9" />
+              </svg></button
+            ><a id="details" href="#services">Learn more</a>
+          </div>
+          <div class="slider">
+            <button aria-label="Previous service">←</button
+            ><span id="count">01</span>
+            <div><i></i></div>
+            06<button aria-label="Next service">→</button>
+          </div>
+        </div>
+        <div class="portrait">
+          <svg class="back" viewBox="0 0 600 600" aria-hidden="true">
+            <g id="bloom"></g>
+            <path
+              d="M4 410C-65 203 540 78 584 237S100 580 26 437"
+              stroke="#fff"
+              stroke-width="2.8"
+              fill="none"
+              stroke-dasharray="8 7"
+            />
+            <path
+              d="M130 88l-31-36m16 59L61 99m98-28-5-40"
+              stroke="#ff714e"
+              stroke-width="9"
+              stroke-linecap="round"
+            />
+          </svg>
+          <img src="portrait.webp" alt="" fetchpriority="high" />
+          <svg class="stars" viewBox="0 0 600 600" aria-hidden="true">
+            <path
+              fill="#ffca40"
+              d="M483 37q6 47 44 49-38 3-44 49-4-46-44-49 40-2 44-49"
+            />
+            <path
+              fill="white"
+              d="M108 180q4 34 32 36-28 3-32 36-3-33-32-36 29-2 32-36M490 370q4 45 45 49-41 4-45 49-6-45-45-49 39-4 45-49"
+            />
+          </svg>
+          <canvas
+            id="coins"
+            tabindex="0"
+            aria-label="Rupee coins. Drag or use the arrow keys to spin."
+          ></canvas>
+        </div>
+      </section>
+      <div class="switcher" role="group" aria-label="Featured service"></div>
+      <section id="services" aria-labelledby="service-title">
+  <div class="svc-poster">
+    <h2 id="service-title">Our<br />services</h2>
+    <svg viewBox="-152 -152 304 304" aria-hidden="true">
+      <g stroke="currentColor" stroke-width=".62" fill="none"></g>
+      <text
+        x="0"
+        y="1"
+        text-anchor="middle"
+        dominant-baseline="central"
+        fill="currentColor"
+      >
+        01
+      </text>
+    </svg>
+  </div>
+  <div class="svc-list">
+    <details name="service" open>
+      <summary>Personal loans</summary>
+      <div>
+        <p>
+          Planning a big expense? Start with ₹5 lakh over three years and adjust
+          the term to compare monthly payments and total interest.
+        </p>
+        <button type="button" data-plan="0,500000,3">Calculate EMI</button>
+      </div>
+    </details>
+    <details name="service">
+      <summary>Home loans</summary>
+      <div>
+        <p>
+          Subtract your down payment from the property price. Use the balance to
+          estimate your monthly home loan payment.
+        </p>
+        <button type="button" data-plan="0,4000000,20">
+          Calculate home EMI
+        </button>
+      </div>
+    </details>
+    <details name="service">
+      <summary>Business loans</summary>
+      <div>
+        <p>
+          Model the cost of new equipment or extra stock. Compare the instalment
+          with the cash your business has left in a quiet month.
+        </p>
+        <button type="button" data-plan="0,1500000,5">
+          Estimate repayments
+        </button>
+      </div>
+    </details>
+    <details name="service">
+      <summary>Investments</summary>
+      <div>
+        <p>
+          Explore how monthly investments could grow through a systematic
+          investment plan (SIP). Adjust your contributions and assumed returns
+          to compare outcomes.
+        </p>
+        <button type="button" data-plan="1,10000,10">Explore SIP growth</button>
+      </div>
+    </details>
+    <details name="service">
+      <summary>Fixed deposits</summary>
+      <div>
+        <p>
+          See how much a one-time deposit could be worth at maturity. Try
+          different rates and durations with quarterly compounding.
+        </p>
+        <button type="button" data-plan="2,200000,3">
+          Estimate maturity value
+        </button>
+      </div>
+    </details>
+    <details name="service">
+      <summary>Insurance</summary>
+      <div>
+        <p>Compare policies side by side using this checklist.</p>
+        <label><input type="checkbox" /> People covered and cover amount</label>
+        <label><input type="checkbox" /> Exclusions and waiting periods</label>
+        <label><input type="checkbox" /> Premiums and renewal terms</label>
+        <label><input type="checkbox" /> Claim process and documents</label>
+      </div>
+    </details>
+  </div>
+</section>
+
+      <section id="calculators" aria-labelledby="calc-heading">
+  <div class="calc-shell">
+    <div class="calc-controls">
+      <h2 id="calc-heading">Run the<br />numbers.</h2>
+      <div class="tabs" role="group" aria-label="Calculator type">
+        <button type="button">Loan EMI</button>
+        <button type="button">SIP</button>
+        <button type="button">Fixed deposit</button>
+      </div>
+      <div id="inputs"></div>
+    </div>
+    <div class="calc-view">
+      <canvas id="stack" width="280" height="280" aria-hidden="true"></canvas>
+      <div class="result" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="calc-note">
+      Illustrative estimates only. Rates are editable examples. Fees and taxes
+      are excluded. Investment returns can vary.
+    </p>
+  </div>
+</section>
+
+      <section id="about">
+        <h2>About NKR</h2>
+        <p>
+          We make tools for everyday money decisions in India. Try a different
+          loan term, test a monthly savings habit, or compare deposit amounts.
+          The numbers stay in your browser.
+        </p>
+      </section>
+      <section id="faq">
+        <h2>Good to know.</h2>
+        <div>
+          <details open>
+            <summary>Can I apply for a loan here?</summary>
+            <p>
+              NKR Finances is a planning tool. You can estimate repayments here
+              and apply directly with your chosen lender.
+            </p>
+          </details>
+          <details>
+            <summary>How do the calculators work?</summary>
+            <p>
+              EMI uses a monthly reducing balance. SIP assumes contributions at
+              the beginning of each month with monthly growth. Fixed deposits
+              compound quarterly. Figures are rounded to the nearest rupee.
+            </p>
+          </details>
+          <details>
+            <summary>Are the rates live?</summary>
+            <p>
+              The rates are editable examples. Enter a rate from your provider
+              to model a specific offer. Estimates exclude fees and taxes.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need to sign in?</summary>
+            <p>
+              No account or bank details are required. Your calculator settings
+              reset when you reload the page.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#top"
+        >NKR Finances
+        <svg class="arrow" viewBox="0 0 24 24">
+          <path d="M12 23V2M2 12 12 2 22 12" /></svg
+      ></a>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NKR Finances — Make money move</title>
+    <meta
+      name="description"
+      content="Explore loan repayments, SIP contributions and fixed deposits in Indian rupees with NKR Finances."
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="display.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <div id="progress" aria-hidden="true"></div>
+    <header class="mast">
+      <a class="brand" href="#top">
+        <img src="NKR-Finances.png" width="2172" height="724" alt="NKR Finances" />
+      </a>
+      <nav id="nav">
+        <div id="browse">
+          <a href="#services">Services</a
+          ><button
+            id="expand"
+            aria-label="Service menu"
+            aria-expanded="false"
+            aria-controls="mega"
+          >
+            ⌄
+          </button>
+          <div id="mega" hidden>
+            <div id="mini"></div>
+            <div>
+              <b>Borrow</b><button data-svc="0">Personal loans</button
+              ><button data-svc="1">Home loans</button
+              ><button data-svc="2">Business loans</button>
+            </div>
+            <div>
+              <b>Grow</b><button data-svc="3">Monthly SIP</button
+              ><button data-svc="4">Fixed deposits</button>
+            </div>
+            <div>
+              <b>Protect</b><button data-svc="5">Insurance</button
+              ><a href="#contact">Consultation</a>
+            </div>
+          </div>
+        </div>
+        <a href="#goals">Goals</a><a href="#calculators">Calculators</a
+        ><a href="#about">About us</a><a href="#faq">FAQs</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <a class="pill" href="#goals"
+        >Start planning
+        <svg class="arrow" viewBox="0 0 24 24">
+          <path d="M4 20 20 4 M5 4h15v15" /></svg
+      ></a>
+      <button
+        aria-label="Menu"
+        aria-controls="nav"
+        aria-expanded="false"
+        id="toggle"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+    <main>
+      <section class="cover" aria-label="Introduction">
+        <h1>
+          <span class="first">Make money</span>
+          <span class="last">move<span>.</span></span>
+        </h1>
+        <div class="sculpture">
+          <div class="fallback" aria-hidden="true">₹</div>
+          <canvas
+            id="coins"
+            tabindex="0"
+            aria-label="Rupee coins. Drag to rotate or use the arrow keys."
+          ></canvas>
+        </div>
+        <div class="spin" aria-hidden="true">
+          <svg viewBox="0 0 100 52">
+            <path d="M97 40Q54 57 12 9M11 25 10 7 30 9" /></svg
+          >Drag to spin
+        </div>
+        <div class="intro">
+          <a class="down" href="#services" aria-label="Explore services"
+            ><svg class="arrow" viewBox="0 0 24 24">
+              <path d="M12 1v21M2 12l10 10 10-10" /></svg
+          ></a>
+          <p>
+            From your first SIP to your next home loan, explore what your money
+            can do.
+          </p>
+        </div>
+      </section>
+      <!--services-->
+      <!--goals-->
+      <!--calculator-->
+      <section id="about">
+        <div>
+          <h2>Behind NKR</h2>
+          <a class="textlink" href="#contact">Prepare an enquiry ↗</a>
+        </div>
+        <div>
+          <p>
+            NKR Finances provides loans directly and helps arrange financing
+            with other lenders. We also offer insurance plans, financial
+            consultations and tools for planning in Indian rupees.
+          </p>
+          <ul>
+            <li>Ask who will provide your loan and what fees apply.</li>
+            <li>
+              Check the insurer, coverage and exclusions before choosing a
+              policy.
+            </li>
+            <li>Use the calculators without sharing your bank details.</li>
+          </ul>
+        </div>
+      </section>
+      <section id="stories" class="panel">
+        <div>
+          <h2>Money<br />stories<span>.</span></h2>
+          <p>Illustrative scenarios, not customer testimonials.</p>
+        </div>
+        <div>
+          <article aria-live="polite"></article>
+          <div class="paging">
+            <button aria-label="Previous story">←</button><span></span
+            ><button aria-label="Next story">→</button>
+          </div>
+        </div>
+      </section>
+      <section id="faq">
+        <h2>Good to know</h2>
+        <div>
+          <details open>
+            <summary>Can I apply for a loan here?</summary>
+            <p>
+              You can estimate repayments and prepare a local enquiry. This
+              website does not submit applications or make approval decisions.
+            </p>
+          </details>
+          <details>
+            <summary>How do the calculators work?</summary>
+            <p>
+              EMI uses a monthly reducing balance. SIP assumes contributions at
+              the beginning of each month with monthly growth. Fixed deposits
+              compound quarterly. Figures are rounded to the nearest rupee.
+            </p>
+          </details>
+          <details>
+            <summary>Are the rates live?</summary>
+            <p>
+              The rates are editable examples. Enter a rate from your provider
+              to model a specific offer. Estimates exclude fees and taxes.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need to sign in?</summary>
+            <p>
+              No account or bank details are required. Your calculator settings
+              reset when you reload the page.
+            </p>
+          </details>
+        </div>
+      </section>
+      <!--contact-->
+    </main>
+    <footer>
+      <div class="links">
+        <a href="#services">Services</a><a href="#goals">Goal planner</a
+        ><a href="#calculators">Calculators</a><a href="#stories">Stories</a
+        ><a href="#contact">Enquiry</a
+        ><button data-legal="privacy">Privacy</button
+        ><button data-legal="terms">Terms of use</button>
+      </div>
+      <a href="#top"
+        >NKR Finances
+        <svg class="arrow" viewBox="0 0 24 24">
+          <path d="M12 23V2M2 12 12 2 22 12" /></svg
+      ></a>
+    </footer>
+    <dialog id="legal">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2></h2>
+      <p></p>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

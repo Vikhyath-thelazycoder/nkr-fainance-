@@ -1,0 +1,136 @@
+#services {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 4%;
+  padding: clamp(60px, 8vw, 150px) max(5vw, (100vw - 1520px)/2);
+  background: #faf9ff;
+  color: #19142e;
+  border-top: 1px solid;
+  --svc-blue: #6540e8;
+}
+#services h2 {
+  font:
+    730 clamp(68px, 9.5vw, 175px)/0.93 Display,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+#services .svc-poster svg {
+  display: block;
+  width: min(19vw, 310px);
+  margin-top: 3vw;
+  color: var(--svc-blue);
+  font:
+    400 39px Display,
+    sans-serif;
+}
+#services .svc-list {
+  counter-reset: svc;
+  border-bottom: 1px solid;
+  align-self: start;
+}
+#services details {
+  counter-increment: svc;
+  border-top: 1px solid #19142e;
+  padding: 0;
+  margin: 0;
+}
+#services summary {
+  display: flex;
+  align-items: center;
+  gap: 2.5vw;
+  cursor: pointer;
+  list-style: none;
+  padding: clamp(19px, 1.9vw, 38px) 0;
+  font:
+    650 clamp(24px, 2.55vw, 50px)/1.1 Manrope,
+    sans-serif;
+  letter-spacing: -0.055em;
+  transition: color 0.2s;
+}
+#services summary::-webkit-details-marker {
+  display: none;
+}
+#services summary::before {
+  content: counter(svc, decimal-leading-zero);
+  font: 14px Manrope;
+  letter-spacing: 0;
+}
+#services summary::after {
+  content: "";
+  margin-left: auto;
+  width: 0.65em;
+  height: 0.65em;
+  background:
+    linear-gradient(currentColor 0 0) center/100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center/2px 100% no-repeat;
+  transition: transform 0.3s;
+}
+#services summary:hover,
+#services details[open] summary {
+  color: var(--svc-blue);
+}
+#services details[open] summary::after {
+  transform: rotate(45deg);
+}
+#services details div {
+  margin: 0 0 30px calc(17px + 2.5vw);
+}
+#services p,
+#services label {
+  display: block;
+  margin: 0;
+  max-width: 46ch;
+  font:
+    500 clamp(15px, 1.15vw, 20px)/1.55 Manrope,
+    sans-serif;
+}
+#services label {
+  margin-top: 8px;
+  cursor: pointer;
+}
+#services input {
+  accent-color: var(--svc-blue);
+}
+#services button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  padding: 6px 0;
+  margin-top: 14px;
+  font:
+    750 16px Manrope,
+    sans-serif;
+  color: var(--svc-blue);
+}
+#services button::after {
+  content: "↗";
+  font: 22px Arial;
+}
+#services button:hover {
+  color: #19142e;
+}
+@media (max-width: 760px) {
+  #services {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  #services .svc-poster {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #services h2 {
+    font-size: 12vw;
+  }
+  #services .svc-poster svg {
+    width: 31vw;
+    margin: 0;
+  }
+}

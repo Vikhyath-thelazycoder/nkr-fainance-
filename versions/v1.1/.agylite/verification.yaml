@@ -1,0 +1,6 @@
+schema_version: 1
+results:
+- task: null
+  result: FAILED
+  evidence: .agylite/evidence/20261220T151248859190Z.json
+  at: '2026-12-20T15:12:48+00:00'

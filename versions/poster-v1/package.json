@@ -1,0 +1,18 @@
+{
+  "name": "finance",
+  "version": "1.0.0",
+  "description": "NKR Finances interactive financial tools for India",
+  "scripts": {
+    "test": "playwright test --workers=2",
+    "build": "node build.mjs"
+  },
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/big-shoulders-display": "^5.3.1",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2"
+  }
+}
